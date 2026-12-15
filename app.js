@@ -1,0 +1,416 @@
+const RELEASES = [
+  {
+    version: "RLengine 8.0",
+    era: "8x",
+    badge: "In Development (Release Only)",
+    badgeClass: "dev",
+    desc: "Clean C++23 core, DX12 + DX11 + Vulkan 1.3 RHI, Obsidian Blue AAA editor, BVH Path Tracer, Gerstner Water, 500k GPU Compute Particles, Mesh Slicer, Boids 10k, Rust FFI, and Live MCP.",
+    downloadUrl: null,
+    downloadLabel: "Release Only",
+    repoUrl: "https://github.com/idkhowtoname23/RLengine-8-status",
+    repoLabel: "8.0 Status"
+  },
+  {
+    version: "RLengine 7.2.1",
+    era: "72",
+    badge: "Latest Public",
+    badgeClass: "latest",
+    desc: "Modular Sub-Engine patch (ISubEngine / SubEngineManager) with 5 built-in sub-engines, 707 FPS at 50k entities, and Dual RHI (DX12 / DX11).",
+    downloadUrl: "https://github.com/idkhowtoname23/RLengine-7.2.1/archive/refs/heads/main.zip",
+    downloadLabel: "Download .ZIP",
+    repoUrl: "https://github.com/idkhowtoname23/RLengine-7.2.1",
+    repoLabel: "GitHub"
+  },
+  {
+    version: "RLengine 7.2",
+    era: "72",
+    badge: "Stable 7.2",
+    badgeClass: "latest",
+    desc: "Full 7.2 release with 1M entity instancing, CI benchmarks, Dual RHI (DX12 / DX11), PBR rendering, and Lua 5.4 scripting.",
+    downloadUrl: "https://github.com/idkhowtoname23/RLengine-7.2/archive/refs/heads/main.zip",
+    downloadLabel: "Download .ZIP",
+    repoUrl: "https://github.com/idkhowtoname23/RLengine-7.2",
+    repoLabel: "GitHub"
+  },
+  {
+    version: "RLengine 7.2 Alpha 4–5",
+    era: "72",
+    badge: "Pre-Release",
+    badgeClass: "alpha",
+    desc: "Async AssetManager, animation cross-fade, binary scene v3, and per-entity Lua ScriptComponent.",
+    downloadUrl: "https://github.com/idkhowtoname23/RLengine-7.2-Alpha-4-5/archive/refs/heads/main.zip",
+    downloadLabel: "Download .ZIP",
+    repoUrl: "https://github.com/idkhowtoname23/RLengine-7.2-Alpha-4-5",
+    repoLabel: "GitHub"
+  },
+  {
+    version: "RLengine 7.2 Alpha 3",
+    era: "72",
+    badge: "Pre-Release",
+    badgeClass: "alpha",
+    desc: "AssetManager, skeletal animation system, physics joints (Distance, Hinge, Fixed), and WorldEnvironment serialization.",
+    downloadUrl: "https://github.com/idkhowtoname23/RLengine-7.2-Alpha-3/archive/refs/heads/main.zip",
+    downloadLabel: "Download .ZIP",
+    repoUrl: "https://github.com/idkhowtoname23/RLengine-7.2-Alpha-3",
+    repoLabel: "GitHub"
+  },
+  {
+    version: "RLengine 7.2 Alpha 2",
+    era: "72",
+    badge: "Pre-Release",
+    badgeClass: "alpha",
+    desc: "Improved GPU detection and Winlator compatibility alongside early 7.2 DX12/DX11 pipeline upgrades.",
+    downloadUrl: "https://github.com/idkhowtoname23/RLengine-7.2-Alpha-2/archive/refs/heads/main.zip",
+    downloadLabel: "Download .ZIP",
+    repoUrl: "https://github.com/idkhowtoname23/RLengine-7.2-Alpha-2",
+    repoLabel: "GitHub"
+  },
+  {
+    version: "RLengine 7.2 Alpha 1",
+    era: "72",
+    badge: "Pre-Release",
+    badgeClass: "alpha",
+    desc: "First 7.2 alpha milestone laying the groundwork for next-gen rendering and editor tools.",
+    downloadUrl: "https://github.com/idkhowtoname23/RLengine-7.2-Alpha-1/archive/refs/heads/main.zip",
+    downloadLabel: "Download .ZIP",
+    repoUrl: "https://github.com/idkhowtoname23/RLengine-7.2-Alpha-1",
+    repoLabel: "GitHub"
+  },
+  {
+    version: "RLengine 7.1",
+    era: "7x",
+    badge: "Release",
+    badgeClass: "",
+    desc: "High-speed sparse-set ECS iteration achieving 782 FPS at 50k entities and 55.9 FPS at 1M entities.",
+    downloadUrl: "https://github.com/idkhowtoname23/RLengine-7.1/archive/refs/heads/main.zip",
+    downloadLabel: "Download .ZIP",
+    repoUrl: "https://github.com/idkhowtoname23/RLengine-7.1",
+    repoLabel: "GitHub"
+  },
+  {
+    version: "RLengine 7.0",
+    era: "7x",
+    badge: "Release",
+    badgeClass: "",
+    desc: "Major 7th generation architecture milestone introducing modern C++23 engine subsystems.",
+    downloadUrl: "https://github.com/idkhowtoname23/RLengine-7/archive/refs/heads/main.zip",
+    downloadLabel: "Download .ZIP",
+    repoUrl: "https://github.com/idkhowtoname23/RLengine-7",
+    repoLabel: "GitHub"
+  },
+  {
+    version: "RLengine 6.5",
+    era: "classic",
+    badge: "Classic",
+    badgeClass: "",
+    desc: "Refined 6.x generation with expanded rendering and scene tooling.",
+    downloadUrl: "https://github.com/idkhowtoname23/RLengine-6.5/archive/refs/heads/main.zip",
+    downloadLabel: "Download .ZIP",
+    repoUrl: "https://github.com/idkhowtoname23/RLengine-6.5",
+    repoLabel: "GitHub"
+  },
+  {
+    version: "RLengine 6.0",
+    era: "classic",
+    badge: "Classic",
+    badgeClass: "",
+    desc: "Sixth generation milestone advancing 3D rendering and core engine structure.",
+    downloadUrl: "https://github.com/idkhowtoname23/RLengine-6.0/archive/refs/heads/main.zip",
+    downloadLabel: "Download .ZIP",
+    repoUrl: "https://github.com/idkhowtoname23/RLengine-6.0",
+    repoLabel: "GitHub"
+  },
+  {
+    version: "RLengine 5.0",
+    era: "classic",
+    badge: "Classic",
+    badgeClass: "",
+    desc: "Fifth generation release bridging early prototypes into structured 3D engine design.",
+    downloadUrl: "https://github.com/idkhowtoname23/RLengine-5.0/archive/refs/heads/main.zip",
+    downloadLabel: "Download .ZIP",
+    repoUrl: "https://github.com/idkhowtoname23/RLengine-5.0",
+    repoLabel: "GitHub"
+  },
+  {
+    version: "RLengine 4.5",
+    era: "classic",
+    badge: "Classic",
+    badgeClass: "",
+    desc: "Mid-generation 4.x update with expanded features and stability improvements.",
+    downloadUrl: "https://github.com/idkhowtoname23/RLengine-4.5/archive/refs/heads/main.zip",
+    downloadLabel: "Download .ZIP",
+    repoUrl: "https://github.com/idkhowtoname23/RLengine-4.5",
+    repoLabel: "GitHub"
+  },
+  {
+    version: "RLengine 4.0",
+    era: "classic",
+    badge: "Classic",
+    badgeClass: "",
+    desc: "Fourth generation RLengine milestone.",
+    downloadUrl: "https://github.com/idkhowtoname23/RLengine-4/archive/refs/heads/main.zip",
+    downloadLabel: "Download .ZIP",
+    repoUrl: "https://github.com/idkhowtoname23/RLengine-4",
+    repoLabel: "GitHub"
+  },
+  {
+    version: "RLengine 3.0",
+    era: "classic",
+    badge: "Classic",
+    badgeClass: "",
+    desc: "Third generation RLengine milestone.",
+    downloadUrl: "https://github.com/idkhowtoname23/RLengine-3/archive/refs/heads/main.zip",
+    downloadLabel: "Download .ZIP",
+    repoUrl: "https://github.com/idkhowtoname23/RLengine-3",
+    repoLabel: "GitHub"
+  },
+  {
+    version: "RLengine 2.5",
+    era: "classic",
+    badge: "Classic",
+    badgeClass: "",
+    desc: "Iterative 2.x release expanding on early 3D/2D capabilities.",
+    downloadUrl: "https://github.com/idkhowtoname23/RLengine-2.5/archive/refs/heads/main.zip",
+    downloadLabel: "Download .ZIP",
+    repoUrl: "https://github.com/idkhowtoname23/RLengine-2.5",
+    repoLabel: "GitHub"
+  },
+  {
+    version: "RLengine 2.0",
+    era: "classic",
+    badge: "Classic",
+    badgeClass: "",
+    desc: "Second generation RLengine release.",
+    downloadUrl: "https://github.com/idkhowtoname23/RLengine-2/archive/refs/heads/main.zip",
+    downloadLabel: "Download .ZIP",
+    repoUrl: "https://github.com/idkhowtoname23/RLengine-2",
+    repoLabel: "GitHub"
+  },
+  {
+    version: "RLengine 1.5",
+    era: "classic",
+    badge: "Classic",
+    badgeClass: "",
+    desc: "Early 1.x evolution of RLengine.",
+    downloadUrl: "https://github.com/idkhowtoname23/RLengine-1.5/archive/refs/heads/main.zip",
+    downloadLabel: "Download .ZIP",
+    repoUrl: "https://github.com/idkhowtoname23/RLengine-1.5",
+    repoLabel: "GitHub"
+  },
+  {
+    version: "RLengine 1.0 (2D)",
+    era: "classic",
+    badge: "Origins",
+    badgeClass: "",
+    desc: "Where it all began: the original 2D RLengine release.",
+    downloadUrl: "https://github.com/idkhowtoname23/RLengine-1.0-2D-/archive/refs/heads/main.zip",
+    downloadLabel: "Download .ZIP",
+    repoUrl: "https://github.com/idkhowtoname23/RLengine-1.0-2D-",
+    repoLabel: "GitHub"
+  }
+];
+
+function renderReleases(filter = "all", query = "") {
+  const grid = document.getElementById("releases-grid");
+  const q = query.trim().toLowerCase();
+  const filtered = RELEASES.filter((item) => {
+    const matchEra = filter === "all" || item.era === filter;
+    const matchQuery =
+      !q ||
+      item.version.toLowerCase().includes(q) ||
+      item.desc.toLowerCase().includes(q) ||
+      item.badge.toLowerCase().includes(q);
+    return matchEra && matchQuery;
+  });
+
+  grid.innerHTML = filtered
+    .map((item) => {
+      const dlBtn = item.downloadUrl
+        ? `<a href="${item.downloadUrl}" class="btn btn-accent">${item.downloadLabel}</a>`
+        : `<span class="btn btn-outline" style="opacity:0.65;cursor:default;">${item.downloadLabel}</span>`;
+      return `
+        <article class="release-card">
+          <div>
+            <div class="release-top">
+              <span class="release-ver">${item.version}</span>
+              <span class="tag ${item.badgeClass}">${item.badge}</span>
+            </div>
+            <p class="release-desc">${item.desc}</p>
+          </div>
+          <div class="release-actions">
+            ${dlBtn}
+            <a href="${item.repoUrl}" target="_blank" rel="noopener" class="btn btn-outline">${item.repoLabel}</a>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+function initFilters() {
+  let activeFilter = "all";
+  const searchEl = document.getElementById("version-search");
+
+  document.querySelectorAll(".pill-filter").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll(".pill-filter").forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      activeFilter = chip.dataset.filter;
+      renderReleases(activeFilter, searchEl.value);
+    });
+  });
+
+  searchEl.addEventListener("input", () => {
+    renderReleases(activeFilter, searchEl.value);
+  });
+
+  renderReleases();
+}
+
+function initTabs() {
+  document.querySelectorAll(".seg-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+    });
+  });
+}
+
+function initScrollReveal() {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const delay = Number(entry.target.dataset.delay || 0);
+          setTimeout(() => entry.target.classList.add("visible"), delay);
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+}
+
+function initCounters() {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = Number(el.dataset.target || 0);
+        const suffix = el.dataset.suffix || "";
+        const duration = 1200;
+        const start = performance.now();
+
+        function tick(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const current = Math.round(target * eased);
+          el.textContent = current.toLocaleString("en-US") + suffix;
+          if (t < 1) requestAnimationFrame(tick);
+        }
+
+        requestAnimationFrame(tick);
+        observer.unobserve(el);
+      });
+    },
+    { threshold: 0.35 }
+  );
+
+  document.querySelectorAll(".stat-val").forEach((el) => observer.observe(el));
+}
+
+function initShowcaseTilt() {
+  const card = document.getElementById("tilt-card");
+  if (!card) return;
+  card.addEventListener("mousemove", (e) => {
+    const r = card.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width - 0.5;
+    const ny = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `rotateY(${nx * 5}deg) rotateX(${-ny * 4}deg)`;
+  });
+  card.addEventListener("mouseleave", () => {
+    card.style.transform = "rotateY(0deg) rotateX(0deg)";
+  });
+}
+
+function initOrganicCanvas() {
+  const canvas = document.getElementById("bg-canvas");
+  const ctx = canvas.getContext("2d");
+  let w = 0;
+  let h = 0;
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  let t = 0;
+  function frame() {
+    t += 0.005;
+    ctx.clearRect(0, 0, w, h);
+
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    for (let i = 0; i < 4; i++) {
+      ctx.beginPath();
+      ctx.strokeStyle = i === 0
+        ? (isDark ? "rgba(239, 100, 60, 0.13)" : "rgba(224, 79, 38, 0.08)")
+        : (isDark ? "rgba(243, 241, 236, 0.06)" : "rgba(21, 21, 19, 0.05)");
+      ctx.lineWidth = 1.4;
+      const baseY = h * (0.22 + i * 0.2);
+      for (let x = 0; x <= w; x += 28) {
+        const y = baseY + Math.sin(x * 0.003 + t + i * 1.4) * 32 + Math.cos(x * 0.0015 - t * 0.7) * 18;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+function initThemeToggle() {
+  const btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const iconEl = btn.querySelector(".theme-icon");
+  const labelEl = btn.querySelector(".theme-label");
+
+  function syncButton(theme) {
+    if (theme === "dark") {
+      if (iconEl) iconEl.innerHTML = "&#9728;";
+      if (labelEl) labelEl.textContent = "Light";
+      btn.setAttribute("aria-pressed", "true");
+    } else {
+      if (iconEl) iconEl.innerHTML = "&#9790;";
+      if (labelEl) labelEl.textContent = "Dark";
+      btn.setAttribute("aria-pressed", "false");
+    }
+  }
+
+  const current = document.documentElement.getAttribute("data-theme") || "light";
+  syncButton(current);
+
+  btn.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("rlengine-theme", next);
+    syncButton(next);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initThemeToggle();
+  initOrganicCanvas();
+  initShowcaseTilt();
+  initTabs();
+  initFilters();
+  initScrollReveal();
+  initCounters();
+});

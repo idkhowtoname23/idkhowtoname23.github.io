@@ -30,6 +30,7 @@
       <nav class="nav-links">
         <a href="#pillars">Architecture</a>
         <a href="#benchmarks">Performance</a>
+        <a href="#comparison">7.2.1 vs 8.0</a>
         <a href="#releases">Releases</a>
         <a href="#roadmap">Roadmap</a>
       </nav>
@@ -239,6 +240,90 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparison" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Generation Leap</span>
+          <h2>RLengine 7.2.1 vs 8.0 Build</h2>
+          <p>Side-by-side breakdown of the latest public 7.2.1 patch against the current in-development 8.0 build.</p>
+        </div>
+
+        <div class="compare-wrap reveal">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Subsystem</th>
+                <th>RLengine 7.2.1 <span class="tag latest">Public Patch</span></th>
+                <th>RLengine 8.0 <span class="tag dev">Current Build</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="compare-cat">Release Model</td>
+                <td>Stable public patch (<code>v7.2.1</code>); all automated smoke tests pass.</td>
+                <td>Active development (fairly usable); <strong>full release only</strong>, no alpha builds planned.</td>
+              </tr>
+              <tr>
+                <td class="compare-cat">Core &amp; Serialization</td>
+                <td>C++23 Sparse-Set ECS, binary scene v3, <code>ISubEngine</code> with 5 built-in sub-engines.</td>
+                <td>Clean C++23 Sparse-Set ECS, JSON + binary <strong>v5</strong>, <code>.rlprefab</code> system, Undo/Redo (<code>CommandHistory</code>).</td>
+              </tr>
+              <tr>
+                <td class="compare-cat">Scripting &amp; FFI</td>
+                <td>C++23 + Lua 5.4 (<code>ScriptComponent</code> &amp; <code>RL.SubEngines</code>).</td>
+                <td>C++23 + Lua 5.4 + <strong>Rust SDK (<code>rlengine_rs</code>)</strong> with <code>#[repr(C)]</code> C-ABI, <code>catch_unwind</code>, hot-reloadable <code>cdylib</code>.</td>
+              </tr>
+              <tr>
+                <td class="compare-cat">Graphics Backends</td>
+                <td><strong>Dual RHI:</strong> DirectX 12 (SM 6.5) + DirectX 11 (SM 5.0).</td>
+                <td><strong>Triple RHI:</strong> DirectX 12 + DirectX 11 + <strong>Vulkan 1.3</strong>.</td>
+              </tr>
+              <tr>
+                <td class="compare-cat">Lighting &amp; Shadows</td>
+                <td>PBR + HDR <code>R16G16B16A16_FLOAT</code>, ACES, 9-tap Bloom, Vignette.</td>
+                <td>PBR + HDR + ACES + <strong>Cascaded Shadow Maps (4 cascades)</strong> + distance LOD proxy switching.</td>
+              </tr>
+              <tr>
+                <td class="compare-cat">Sky &amp; Water</td>
+                <td>Basic <code>WorldEnvironment</code> sky color and directional light.</td>
+                <td><strong>Procedural Atmospheric Skybox</strong> (<code>skybox.hlsl</code>) + <strong>Gerstner Waves Water</strong> (<code>64&times;64</code>, Fresnel, foam).</td>
+              </tr>
+              <tr>
+                <td class="compare-cat">Ray / Path Tracing</td>
+                <td>Not included.</td>
+                <td><strong>Path Tracer 8.0 (CPU)</strong> with Two-Level <strong>BVH (TLAS + BLAS)</strong>, shadow rays, PPM export, and C-ABI.</td>
+              </tr>
+              <tr>
+                <td class="compare-cat">Particles &amp; AI</td>
+                <td>Standard scene entities and basic runtime behaviors.</td>
+                <td><strong>500,000 GPU Compute Particles</strong> (<code>ExecuteIndirect</code>) + <strong>10,000 AI Boids</strong> (3D Spatial Hash Grid).</td>
+              </tr>
+              <tr>
+                <td class="compare-cat">Physics &amp; Audio</td>
+                <td>RigidBody, Box/Sphere/Capsule colliders, Joints, Ragdoll, Raycast.</td>
+                <td>Everything in 7.2.1 + <strong>3rd-person Player Controller</strong> &amp; <strong>3D Spatial Audio (<code>miniaudio</code>)</strong>.</td>
+              </tr>
+              <tr>
+                <td class="compare-cat">Editor UI &amp; Studios</td>
+                <td>Classic ImGui layout presets &amp; <code>Sub-Engines (7.2.1)</code> panel.</td>
+                <td><strong>Obsidian Blue AAA UI:</strong> FontAwesome 6, 6 workspaces, <strong>Mesh Slicer</strong>, side-docked <strong>Material Node Graph</strong>, <code>Ctrl+P</code>, Zen (<code>F11</code>).</td>
+              </tr>
+              <tr>
+                <td class="compare-cat">World Gen &amp; Live MCP</td>
+                <td>Not included.</td>
+                <td><strong>FBM World Synthesizer</strong> (4 biomes + 2D noise minimap) + <strong>Live MCP</strong> (<code>127.0.0.1:7842</code>, 17 editor tools).</td>
+              </tr>
+              <tr>
+                <td class="compare-cat">Known Limitations</td>
+                <td>Stable feature-complete 7.2 branch, without 8.0 next-gen tooling.</td>
+                <td>Some editor/render bugs remain; <strong>procedural world generation</strong> needs further polish before final release.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>

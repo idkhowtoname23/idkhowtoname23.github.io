@@ -276,9 +276,8 @@ function renderReleases(filter = "all", query = "") {
         : `<span class="btn btn-outline" style="opacity:0.65;cursor:default;">${item.downloadLabel}</span>`;
       const repoKey = extractRepoName(item.repoUrl);
       const meta = repoKey ? liveRepoMeta.get(repoKey) : null;
-      const starsSuffix = meta && meta.stars > 0 ? ` &bull; ${meta.stars} stars` : "";
-      const metaHtml = meta
-        ? `<div class="release-meta">Updated ${meta.updated}${starsSuffix}</div>`
+      const metaHtml = meta && meta.stars > 0
+        ? `<div class="release-meta">${meta.stars} stars</div>`
         : "";
       return `
         <article class="release-card">
@@ -412,10 +411,8 @@ async function fetchGitHubStats() {
         rlRepos++;
         totalStars += Number(r.stargazers_count || 0);
       }
-      const d = r.pushed_at ? new Date(r.pushed_at).toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "";
       liveRepoMeta.set(lower, {
-        stars: Number(r.stargazers_count || 0),
-        updated: d
+        stars: Number(r.stargazers_count || 0)
       });
     });
 

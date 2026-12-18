@@ -4,6 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RLengine — Modern C++23 3D Engine</title>
+  <meta name="description" content="RLengine brings Unreal-grade visuals, Unity ergonomics, and Godot-level compactness into one open C++23 3D engine capable of 1,000,000+ GPU-instanced entities.">
+  <meta property="og:title" content="RLengine — Modern C++23 3D Engine">
+  <meta property="og:description" content="DirectX 12, DirectX 11, Vulkan 1.3, BVH Path Tracer, Gerstner Water, 500k GPU Compute Particles, 10k AI Boids, Rust FFI, and Live MCP. Download all 19 releases.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://idkhowtoname23.github.io/">
+  <meta property="og:image" content="https://idkhowtoname23.github.io/assets/rlengine8_preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RLengine — Modern C++23 3D Engine">
+  <meta name="twitter:description" content="Unreal visuals, Unity simplicity, Godot compactness. Download RLengine releases or inspect 8.0 status.">
+  <meta name="twitter:image" content="https://idkhowtoname23.github.io/assets/rlengine8_preview.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -15,7 +26,7 @@
       document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -39,11 +50,23 @@
           <span class="theme-icon" aria-hidden="true">&#9790;</span>
           <span class="theme-label">Dark</span>
         </button>
-        <a href="https://github.com/idkhowtoname23/RLengine-7.2.1/archive/refs/heads/main.zip" class="btn btn-dark btn-sm">
+        <a href="https://github.com/idkhowtoname23/RLengine-7.2.1/archive/refs/heads/main.zip" class="btn btn-dark btn-sm nav-cta">
           Download v7.2.1
         </a>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+      <a href="#pillars">Architecture</a>
+      <a href="#benchmarks">Performance</a>
+      <a href="#comparison">7.2.1 vs 8.0</a>
+      <a href="#releases">Releases</a>
+      <a href="#quickstart">Quick Start</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="https://github.com/idkhowtoname23/RLengine-7.2.1/archive/refs/heads/main.zip" class="btn btn-accent btn-sm">Download v7.2.1</a>
+    </nav>
   </header>
 
   <main id="top">
@@ -147,6 +170,22 @@
             <div class="stat-title">AI Boids Flocking</div>
             <div class="stat-note">O(N) 3D Spatial Hash Grid</div>
           </div>
+        </div>
+
+        <div class="bench-panel reveal" data-delay="120">
+          <div class="bench-head">
+            <div>
+              <span class="section-eyebrow">Live-Measured DX12 Benchmarks</span>
+              <h3>Generational Scaling (RTX 5060 &bull; 1600&times;900 &bull; VSync OFF)</h3>
+            </div>
+            <div class="bench-switch" role="tablist" aria-label="Entity stress test count">
+              <button type="button" class="bench-btn active" data-bench="50k">50,000 Entities</button>
+              <button type="button" class="bench-btn" data-bench="100k">100,000 Entities</button>
+              <button type="button" class="bench-btn" data-bench="1m">1,000,000 Entities</button>
+            </div>
+          </div>
+          <div id="bench-bars" class="bench-bars" aria-live="polite"></div>
+          <p class="bench-footnote">Recorded directly from <code>--stress-test N</code> builds on NVIDIA GeForce RTX 5060 (7,895 MB VRAM, DirectX 12). RLengine 7.2.1 runs with all 5 built-in Sub-Engines enabled.</p>
         </div>
       </div>
     </section>
@@ -351,6 +390,32 @@
       </div>
     </section>
 
+    <section id="quickstart" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Build From Source</span>
+          <h2>Quick Start in 3 Commands</h2>
+          <p>Clone RLengine 7.2.1, configure with CMake on Windows (Visual Studio 2022 / 2026), and launch a stress test or editor.</p>
+        </div>
+
+        <div class="quickstart-card reveal">
+          <div class="quickstart-tabs">
+            <button type="button" class="qs-tab active" data-qs="build">Build Release</button>
+            <button type="button" class="qs-tab" data-qs="bench">Run Benchmarks</button>
+            <button type="button" class="qs-tab" data-qs="mcp">RLengine 8.0 MCP</button>
+          </div>
+          <div class="code-box">
+            <pre><code id="qs-code"></code></pre>
+            <button type="button" id="qs-copy" class="btn btn-outline btn-sm copy-btn">Copy</button>
+          </div>
+          <div class="quickstart-meta">
+            <span>Requirements: Windows 10/11 x64 &bull; CMake 3.24+ &bull; C++23 MSVC &bull; DirectX 12 / 11 GPU</span>
+            <span id="repo-live-stats" class="repo-live-stats"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="roadmap" class="section section-tinted">
       <div class="container">
         <div class="roadmap-card reveal">
@@ -393,6 +458,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

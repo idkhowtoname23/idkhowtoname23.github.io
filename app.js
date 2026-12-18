@@ -210,6 +210,49 @@ const RELEASES = [
   }
 ];
 
+const BENCHMARK_DATA = {
+  "50k": [
+    { ver: "RLengine 7.0", method: "Live Window", fps: 79.67, ms: "12.525 ms", cls: "" },
+    { ver: "RLengine 7.2", method: "Smoke Bench", fps: 506.86, ms: "1.973 ms", cls: "" },
+    { ver: "RLengine 7.2.1", method: "Live + 5 Sub-Engines", fps: 707.33, ms: "1.415 ms", cls: "current" },
+    { ver: "RLengine 7.1", method: "Live Window", fps: 782.53, ms: "1.283 ms", cls: "top" }
+  ],
+  "100k": [
+    { ver: "RLengine 7.0", method: "Live Window", fps: 40.79, ms: "24.566 ms", cls: "" },
+    { ver: "RLengine 7.2", method: "Smoke Bench", fps: 325.46, ms: "3.073 ms", cls: "" },
+    { ver: "RLengine 7.2.1", method: "Live + 5 Sub-Engines", fps: 416.64, ms: "2.406 ms", cls: "current" },
+    { ver: "RLengine 7.1", method: "Live Window", fps: 475.27, ms: "2.107 ms", cls: "top" }
+  ],
+  "1m": [
+    { ver: "RLengine 7.0", method: "Live Window", fps: 4.55, ms: "221.278 ms", cls: "" },
+    { ver: "RLengine 7.2.1", method: "Live + 5 Sub-Engines", fps: 41.70, ms: "24.212 ms", cls: "current" },
+    { ver: "RLengine 7.2", method: "Smoke Bench", fps: 46.80, ms: "21.367 ms", cls: "" },
+    { ver: "RLengine 7.1", method: "Live Window", fps: 55.92, ms: "18.007 ms", cls: "top" }
+  ]
+};
+
+const QUICKSTART_SNIPPETS = {
+  build: `git clone https://github.com/idkhowtoname23/RLengine-7.2.1.git
+cd RLengine-7.2.1
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release --parallel`,
+  bench: `.\\build\\bin\\Release\\RLengine7.2.exe --stress-test 50000 --smoke-test 120
+.\\build\\bin\\Release\\RLengine7.2.exe --stress-test 100000 --smoke-test 120
+.\\build\\bin\\Release\\RLengine7.2.exe --stress-test 1000000 --smoke-test 30`,
+  mcp: `python tools/rlengine_mcp.py
+# Connects to RLengine 8.0 embedded bridge on 127.0.0.1:7842
+# Exposes 17 live editor tools (scene, world gen, boids, raytrace, lua)`
+};
+
+const liveRepoMeta = new Map();
+
+function extractRepoName(url) {
+  if (!url) return null;
+  const parts = url.split("github.com/idkhowtoname23/");
+  if (parts.length < 2) return null;
+  return parts[1].replace(/\/.*$/, "").toLowerCase();
+}
+
 function renderReleases(filter = "all", query = "") {
   const grid = document.getElementById("releases-grid");
   const q = query.trim().toLowerCase();
@@ -228,6 +271,12 @@ function renderReleases(filter = "all", query = "") {
       const dlBtn = item.downloadUrl
         ? `<a href="${item.downloadUrl}" class="btn btn-accent">${item.downloadLabel}</a>`
         : `<span class="btn btn-outline" style="opacity:0.65;cursor:default;">${item.downloadLabel}</span>`;
+      const repoKey = extractRepoName(item.repoUrl);
+      const meta = repoKey ? liveRepoMeta.get(repoKey) : null;
+      const starsSuffix = meta && meta.stars > 0 ? ` &bull; ${meta.stars} stars` : "";
+      const metaHtml = meta
+        ? `<div class="release-meta">Updated ${meta.updated}${starsSuffix}</div>`
+        : "";
       return `
         <article class="release-card">
           <div>
@@ -236,6 +285,7 @@ function renderReleases(filter = "all", query = "") {
               <span class="tag ${item.badgeClass}">${item.badge}</span>
             </div>
             <p class="release-desc">${item.desc}</p>
+            ${metaHtml}
           </div>
           <div class="release-actions">
             ${dlBtn}
@@ -245,6 +295,138 @@ function renderReleases(filter = "all", query = "") {
       `;
     })
     .join("");
+}
+
+function initBenchmarks() {
+  const container = document.getElementById("bench-bars");
+  if (!container) return;
+
+  function draw(key) {
+    const rows = BENCHMARK_DATA[key] || [];
+    const maxFps = Math.max(...rows.map((r) => r.fps), 1);
+    container.innerHTML = rows
+      .map(
+        (r) => `
+          <div class="bench-row">
+            <div class="bench-ver">
+              <strong>${r.ver}</strong>
+              <span>${r.method}</span>
+            </div>
+            <div class="bench-track">
+              <div class="bench-fill ${r.cls}" data-width="${((r.fps / maxFps) * 100).toFixed(1)}%"></div>
+            </div>
+            <div class="bench-metric">
+              ${r.fps.toFixed(2)} FPS
+              <span>${r.ms} / frame</span>
+            </div>
+          </div>
+        `
+      )
+      .join("");
+
+    requestAnimationFrame(() => {
+      container.querySelectorAll(".bench-fill").forEach((bar) => {
+        bar.style.width = bar.dataset.width || "0%";
+      });
+    });
+  }
+
+  document.querySelectorAll(".bench-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".bench-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      draw(btn.dataset.bench);
+    });
+  });
+
+  draw("50k");
+}
+
+function initQuickStart() {
+  const codeEl = document.getElementById("qs-code");
+  const copyBtn = document.getElementById("qs-copy");
+  if (!codeEl || !copyBtn) return;
+
+  let activeKey = "build";
+  codeEl.textContent = QUICKSTART_SNIPPETS[activeKey];
+
+  document.querySelectorAll(".qs-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".qs-tab").forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      activeKey = tab.dataset.qs || "build";
+      codeEl.textContent = QUICKSTART_SNIPPETS[activeKey] || "";
+      copyBtn.textContent = "Copy";
+    });
+  });
+
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(QUICKSTART_SNIPPETS[activeKey] || "");
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => {
+        copyBtn.textContent = "Copy";
+      }, 1600);
+    } catch {
+      copyBtn.textContent = "Select & Ctrl+C";
+    }
+  });
+}
+
+function initMobileMenu() {
+  const btn = document.getElementById("menu-toggle");
+  const nav = document.getElementById("mobile-nav");
+  if (!btn || !nav) return;
+
+  btn.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    btn.classList.toggle("open", isOpen);
+    btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  });
+
+  nav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("open");
+      btn.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+async function fetchGitHubStats() {
+  try {
+    const res = await fetch("https://api.github.com/users/idkhowtoname23/repos?per_page=100");
+    if (!res.ok) return;
+    const repos = await res.json();
+    if (!Array.isArray(repos)) return;
+
+    let rlRepos = 0;
+    let totalStars = 0;
+    repos.forEach((r) => {
+      if (!r || !r.name) return;
+      const lower = String(r.name).toLowerCase();
+      if (lower.startsWith("rlengine")) {
+        rlRepos++;
+        totalStars += Number(r.stargazers_count || 0);
+      }
+      const d = r.pushed_at ? new Date(r.pushed_at).toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "";
+      liveRepoMeta.set(lower, {
+        stars: Number(r.stargazers_count || 0),
+        updated: d
+      });
+    });
+
+    const statsEl = document.getElementById("repo-live-stats");
+    if (statsEl && rlRepos > 0) {
+      const starsPart = totalStars > 0 ? ` · ${totalStars} stars` : "";
+      statsEl.textContent = `Live GitHub: ${rlRepos} RLengine repos${starsPart}`;
+    }
+
+    const activeFilter = document.querySelector(".pill-filter.active")?.dataset.filter || "all";
+    const searchVal = document.getElementById("version-search")?.value || "";
+    renderReleases(activeFilter, searchVal);
+  } catch {
+  }
 }
 
 function initFilters() {
@@ -407,10 +589,14 @@ function initThemeToggle() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
+  initMobileMenu();
   initOrganicCanvas();
   initShowcaseTilt();
+  initBenchmarks();
+  initQuickStart();
   initTabs();
   initFilters();
   initScrollReveal();
   initCounters();
+  fetchGitHubStats();
 });

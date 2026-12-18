@@ -213,18 +213,21 @@ const RELEASES = [
 const BENCHMARK_DATA = {
   "50k": [
     { ver: "RLengine 7.0", method: "Live Window", fps: 79.67, ms: "12.525 ms", cls: "" },
+    { ver: "RLengine 8.0", method: "Smoke Bench (9 Sub-Engines)", fps: 368.01, ms: "2.717 ms", cls: "nextgen" },
     { ver: "RLengine 7.2", method: "Smoke Bench", fps: 506.86, ms: "1.973 ms", cls: "" },
     { ver: "RLengine 7.2.1", method: "Live + 5 Sub-Engines", fps: 707.33, ms: "1.415 ms", cls: "current" },
     { ver: "RLengine 7.1", method: "Live Window", fps: 782.53, ms: "1.283 ms", cls: "top" }
   ],
   "100k": [
     { ver: "RLengine 7.0", method: "Live Window", fps: 40.79, ms: "24.566 ms", cls: "" },
+    { ver: "RLengine 8.0", method: "Smoke Bench (9 Sub-Engines)", fps: 265.15, ms: "3.771 ms", cls: "nextgen" },
     { ver: "RLengine 7.2", method: "Smoke Bench", fps: 325.46, ms: "3.073 ms", cls: "" },
     { ver: "RLengine 7.2.1", method: "Live + 5 Sub-Engines", fps: 416.64, ms: "2.406 ms", cls: "current" },
     { ver: "RLengine 7.1", method: "Live Window", fps: 475.27, ms: "2.107 ms", cls: "top" }
   ],
   "1m": [
     { ver: "RLengine 7.0", method: "Live Window", fps: 4.55, ms: "221.278 ms", cls: "" },
+    { ver: "RLengine 8.0", method: "Smoke Bench (9 Sub-Engines)", fps: 37.19, ms: "26.886 ms", cls: "nextgen" },
     { ver: "RLengine 7.2.1", method: "Live + 5 Sub-Engines", fps: 41.70, ms: "24.212 ms", cls: "current" },
     { ver: "RLengine 7.2", method: "Smoke Bench", fps: 46.80, ms: "21.367 ms", cls: "" },
     { ver: "RLengine 7.1", method: "Live Window", fps: 55.92, ms: "18.007 ms", cls: "top" }

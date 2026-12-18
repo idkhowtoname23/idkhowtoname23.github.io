@@ -591,6 +591,42 @@ h1 {
   background: var(--green);
 }
 
+.bench-fill.nextgen {
+  background: var(--amber);
+}
+
+.bench-table-wrap {
+  margin-top: 26px;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  overflow-x: auto;
+}
+
+.bench-summary-table {
+  font-size: 0.86rem;
+}
+
+.bench-summary-table td.compare-cat {
+  width: 190px;
+}
+
+.bench-summary-table td.compare-cat .tag {
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.bench-summary-table .bench-ms {
+  display: inline-block;
+  margin-left: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.bench-summary-table tr.bench-row-80 td {
+  background: var(--amber-soft);
+}
+
 .bench-metric {
   text-align: right;
   font-family: 'JetBrains Mono', monospace;

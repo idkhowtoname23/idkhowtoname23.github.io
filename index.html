@@ -26,7 +26,7 @@
       document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -175,7 +175,7 @@
         <div class="bench-panel reveal" data-delay="120">
           <div class="bench-head">
             <div>
-              <span class="section-eyebrow">Live-Measured DX12 Benchmarks</span>
+              <span class="section-eyebrow">Live-Measured DX12 Benchmarks &bull; 7.0 &rarr; 8.0</span>
               <h3>Generational Scaling (RTX 5060 &bull; 1600&times;900 &bull; VSync OFF)</h3>
             </div>
             <div class="bench-switch" role="tablist" aria-label="Entity stress test count">
@@ -185,7 +185,59 @@
             </div>
           </div>
           <div id="bench-bars" class="bench-bars" aria-live="polite"></div>
-          <p class="bench-footnote">Recorded directly from <code>--stress-test N</code> builds on NVIDIA GeForce RTX 5060 (7,895 MB VRAM, DirectX 12). RLengine 7.2.1 runs with all 5 built-in Sub-Engines enabled.</p>
+
+          <div class="bench-table-wrap">
+            <table class="compare-table bench-summary-table">
+              <thead>
+                <tr>
+                  <th>Version</th>
+                  <th>50,000 Entities</th>
+                  <th>100,000 Entities</th>
+                  <th>1,000,000 Entities</th>
+                  <th>Method</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="compare-cat">RLengine 7.0</td>
+                  <td><code>79.67 FPS</code> <span class="bench-ms">12.525 ms</span></td>
+                  <td><code>40.79 FPS</code> <span class="bench-ms">24.566 ms</span></td>
+                  <td><code>4.55 FPS</code> <span class="bench-ms">221.278 ms</span></td>
+                  <td>Live Window</td>
+                </tr>
+                <tr>
+                  <td class="compare-cat">RLengine 7.1</td>
+                  <td><strong><code>782.53 FPS</code></strong> <span class="bench-ms">1.283 ms</span></td>
+                  <td><strong><code>475.27 FPS</code></strong> <span class="bench-ms">2.107 ms</span></td>
+                  <td><strong><code>55.92 FPS</code></strong> <span class="bench-ms">18.007 ms</span></td>
+                  <td>Live Window</td>
+                </tr>
+                <tr>
+                  <td class="compare-cat">RLengine 7.2</td>
+                  <td><code>506.86 FPS</code> <span class="bench-ms">1.973 ms</span></td>
+                  <td><code>325.46 FPS</code> <span class="bench-ms">3.073 ms</span></td>
+                  <td><code>46.80 FPS</code> <span class="bench-ms">21.367 ms</span></td>
+                  <td>Smoke Bench</td>
+                </tr>
+                <tr>
+                  <td class="compare-cat">RLengine 7.2.1</td>
+                  <td><code>707.33 FPS</code> <span class="bench-ms">1.415 ms</span></td>
+                  <td><code>416.64 FPS</code> <span class="bench-ms">2.406 ms</span></td>
+                  <td><code>41.70 FPS</code> <span class="bench-ms">24.212 ms</span></td>
+                  <td>Live + 5 Sub-Engines</td>
+                </tr>
+                <tr class="bench-row-80">
+                  <td class="compare-cat">RLengine 8.0 <span class="tag dev">Current Build</span></td>
+                  <td><code>368.01 FPS</code> <span class="bench-ms">2.717 ms</span></td>
+                  <td><code>265.15 FPS</code> <span class="bench-ms">3.771 ms</span></td>
+                  <td><code>37.19 FPS</code> <span class="bench-ms">26.886 ms</span></td>
+                  <td>Smoke Bench (8.0 + 9 Sub-Engines)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="bench-footnote">Recorded directly from <code>--stress-test N</code> builds on NVIDIA GeForce RTX 5060 (7,895 MB VRAM, DirectX 12, 1600&times;900, VSync OFF). RLengine 8.0 runs the full next-gen stack (smoke-test averages include initial instance-buffer growth).</p>
         </div>
       </div>
     </section>
@@ -458,6 +510,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

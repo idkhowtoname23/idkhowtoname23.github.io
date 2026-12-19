@@ -26,7 +26,7 @@
       document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -152,13 +152,13 @@
         <div class="stats-bento">
           <div class="stat-box reveal">
             <div class="stat-val" data-target="1000000" data-suffix="+">0</div>
-            <div class="stat-title">GPU Instanced Entities</div>
-            <div class="stat-note">509.84 FPS median on RTX 5060 (v8.0)</div>
+            <div class="stat-title">ECS Entities (Frustum Culled)</div>
+            <div class="stat-note">509.84 FPS median on RTX 5060 (2,295 drawn)</div>
           </div>
           <div class="stat-box reveal" data-delay="70">
             <div class="stat-val" data-target="838" data-suffix=" FPS">0</div>
             <div class="stat-title">50,001 Entities (v8.0)</div>
-            <div class="stat-note">1.193 ms frame time on DirectX 12</div>
+            <div class="stat-note">1.193 ms frame time (1,314 drawn)</div>
           </div>
           <div class="stat-box reveal" data-delay="140">
             <div class="stat-val" data-target="500000" data-suffix="">0</div>
@@ -228,16 +228,16 @@
                 </tr>
                 <tr class="bench-row-80">
                   <td class="compare-cat">RLengine 8.0 <span class="tag dev">Current Build</span></td>
-                  <td><strong><code>838.18 FPS</code></strong> <span class="bench-ms">1.193 ms</span></td>
-                  <td><strong><code>788.09 FPS</code></strong> <span class="bench-ms">1.269 ms</span></td>
-                  <td><strong><code>509.84 FPS</code></strong> <span class="bench-ms">1.961 ms</span></td>
+                  <td><strong><code>838.18 FPS</code></strong> <span class="bench-ms">1.193 ms (1,314 drawn)</span></td>
+                  <td><strong><code>788.09 FPS</code></strong> <span class="bench-ms">1.269 ms (1,080 drawn)</span></td>
+                  <td><strong><code>509.84 FPS</code></strong> <span class="bench-ms">1.961 ms (2,295 drawn)</span></td>
                   <td>Smoke Bench Median (3 runs, 9 Sub-Engines)</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <p class="bench-footnote">Recorded directly from <code>--stress-test N</code> builds on NVIDIA GeForce RTX 5060 (7,895 MB VRAM, DirectX 12, 1600&times;900, VSync OFF). RLengine 8.0 medians across 3 runs after lazy <code>RelationshipComponent</code>, aligned frustum-first culling, and O(1) editor hierarchy fast-paths (peak 1M run: 514.11 FPS).</p>
+          <p class="bench-footnote">Recorded directly from <code>--stress-test N</code> builds on NVIDIA GeForce RTX 5060 (7,895 MB VRAM, DirectX 12, 1600&times;900, VSync OFF). All 50k / 100k / 1M entities live in the ECS and are frustum-culled every frame; in the default camera view, <strong>1,314 / 1,080 / 2,295</strong> pass culling and are drawn via GPU instancing (RLengine 8.0 medians across 3 runs; peak 1M run: 514.11 FPS).</p>
         </div>
       </div>
     </section>
@@ -510,6 +510,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

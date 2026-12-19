@@ -213,23 +213,23 @@ const RELEASES = [
 const BENCHMARK_DATA = {
   "50k": [
     { ver: "RLengine 7.0", method: "Live Window", fps: 79.67, ms: "12.525 ms", cls: "" },
+    { ver: "RLengine 7.1", method: "Live Window", fps: 782.53, ms: "1.283 ms", cls: "" },
     { ver: "RLengine 7.2", method: "Smoke Bench", fps: 506.86, ms: "1.973 ms", cls: "" },
     { ver: "RLengine 7.2.1", method: "Live + 5 Sub-Engines", fps: 707.33, ms: "1.415 ms", cls: "current" },
-    { ver: "RLengine 7.1", method: "Live Window", fps: 782.53, ms: "1.283 ms", cls: "" },
     { ver: "RLengine 8.0", method: "Smoke Bench Median · 1,314 drawn (9 Sub-Engines)", fps: 838.18, ms: "1.193 ms", cls: "top" }
   ],
   "100k": [
     { ver: "RLengine 7.0", method: "Live Window", fps: 40.79, ms: "24.566 ms", cls: "" },
+    { ver: "RLengine 7.1", method: "Live Window", fps: 475.27, ms: "2.107 ms", cls: "" },
     { ver: "RLengine 7.2", method: "Smoke Bench", fps: 325.46, ms: "3.073 ms", cls: "" },
     { ver: "RLengine 7.2.1", method: "Live + 5 Sub-Engines", fps: 416.64, ms: "2.406 ms", cls: "current" },
-    { ver: "RLengine 7.1", method: "Live Window", fps: 475.27, ms: "2.107 ms", cls: "" },
     { ver: "RLengine 8.0", method: "Smoke Bench Median · 1,080 drawn (9 Sub-Engines)", fps: 788.09, ms: "1.269 ms", cls: "top" }
   ],
   "1m": [
     { ver: "RLengine 7.0", method: "Live Window", fps: 4.55, ms: "221.278 ms", cls: "" },
-    { ver: "RLengine 7.2.1", method: "Live + 5 Sub-Engines", fps: 41.70, ms: "24.212 ms", cls: "current" },
-    { ver: "RLengine 7.2", method: "Smoke Bench", fps: 46.80, ms: "21.367 ms", cls: "" },
     { ver: "RLengine 7.1", method: "Live Window", fps: 55.92, ms: "18.007 ms", cls: "" },
+    { ver: "RLengine 7.2", method: "Smoke Bench", fps: 46.80, ms: "21.367 ms", cls: "" },
+    { ver: "RLengine 7.2.1", method: "Live + 5 Sub-Engines", fps: 41.70, ms: "24.212 ms", cls: "current" },
     { ver: "RLengine 8.0", method: "Smoke Bench Median · 2,295 drawn (9 Sub-Engines)", fps: 509.84, ms: "1.961 ms", cls: "top" }
   ]
 };

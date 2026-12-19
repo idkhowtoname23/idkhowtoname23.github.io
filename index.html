@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RLengine — Modern C++23 3D Engine</title>
-  <meta name="description" content="RLengine brings Unreal-grade visuals, Unity ergonomics, and Godot-level compactness into one open C++23 3D engine capable of 1,000,000+ GPU-instanced entities.">
+  <meta name="description" content="RLengine brings modern PBR visuals, Unity ergonomics, and Godot-level compactness into one open C++23 3D engine capable of 1,000,000+ GPU-instanced entities.">
   <meta property="og:title" content="RLengine — Modern C++23 3D Engine">
   <meta property="og:description" content="DirectX 12, DirectX 11, Vulkan 1.3, BVH Path Tracer, Gerstner Water, 500k GPU Compute Particles, 10k AI Boids, Rust FFI, and Live MCP. Download all 19 releases.">
   <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://idkhowtoname23.github.io/assets/rlengine8_preview.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="RLengine — Modern C++23 3D Engine">
-  <meta name="twitter:description" content="Unreal visuals, Unity simplicity, Godot compactness. Download RLengine releases or inspect 8.0 status.">
+  <meta name="twitter:description" content="Modern PBR visuals, Unity simplicity, Godot compactness. Download RLengine releases or inspect 8.0 status.">
   <meta name="twitter:image" content="https://idkhowtoname23.github.io/assets/rlengine8_preview.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,7 @@
       document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -82,7 +82,7 @@
             Designed for <span class="serif-italic">clarity</span>.
           </h1>
           <p class="hero-sub">
-            RLengine brings together Unreal-grade visuals, Unity-style ergonomics, and Godot-level
+            RLengine brings together modern PBR visuals, Unity-style ergonomics, and Godot-level
             compactness in one open, zero-bloat C++23 3D engine capable of 1,000,000+ GPU-instanced entities.
           </p>
           <div class="hero-actions">
@@ -102,8 +102,8 @@
               <div class="showcase-dots">
                 <span></span><span></span><span></span>
               </div>
-              <div class="showcase-caption">RLengine 8.0 Studio &mdash; Dual RHI &amp; Vulkan 1.3 (NVIDIA RTX 5060)</div>
-              <div class="showcase-pill">100 FPS</div>
+              <div class="showcase-caption">RLengine 8.0 Studio &mdash; Triple RHI: DX12 / DX11 / Vulkan 1.3 (NVIDIA RTX 5060)</div>
+              <div class="showcase-pill">100 FPS &middot; Editor Preview (Capped)</div>
             </div>
             <img src="assets/rlengine8_preview.png" alt="RLengine 8.0 Editor Preview" class="showcase-img">
           </div>
@@ -157,7 +157,7 @@
           </div>
           <div class="stat-box reveal" data-delay="70">
             <div class="stat-val" data-target="838" data-suffix=" FPS">0</div>
-            <div class="stat-title">50,001 Entities (v8.0)</div>
+            <div class="stat-title">50,000 Entities (v8.0)</div>
             <div class="stat-note">1.193 ms frame time (1,314 drawn)</div>
           </div>
           <div class="stat-box reveal" data-delay="140">
@@ -244,7 +244,7 @@
             </table>
           </div>
 
-          <p class="bench-footnote">Recorded directly from <code>--stress-test N</code> builds on NVIDIA GeForce RTX 5060 (7,895 MB VRAM, DirectX 12, 1600&times;900, VSync OFF). All 50k / 100k / 1M entities live in the ECS and are frustum-culled every frame; in the default camera view, <strong>1,314 / 1,080 / 2,295</strong> pass culling and are drawn via GPU instancing (RLengine 8.0 medians across 3 runs; peak 1M run: 514.11 FPS).</p>
+          <p class="bench-footnote">Recorded directly from <code>--stress-test N</code> builds on NVIDIA GeForce RTX 5060 (7,895 MB VRAM, DirectX 12, 1600&times;900, VSync OFF). All 50k / 100k / 1M entities live in the ECS and are frustum-culled every frame; in the default camera view, <strong>1,314 / 1,080 / 2,295</strong> pass culling and are drawn via GPU instancing (RLengine 8.0 medians across 3 runs; peak 1M run: 514.11 FPS). Note: 7.1 measured higher than 7.2 because 7.0&ndash;7.1 used a lighter <em>Live Window</em> harness, whereas 7.2+ added heavier PBR subsystems and 5&ndash;9 active sub-engines.</p>
         </div>
       </div>
     </section>
@@ -363,7 +363,7 @@
               <tr>
                 <td class="compare-cat">Release Model</td>
                 <td>Stable public patch (<code>v7.2.1</code>); all automated smoke tests pass.</td>
-                <td>Active development (fairly usable); <strong>full release only</strong>, no alpha builds planned.</td>
+                <td>Active development (ready for prototyping); <strong>full release only</strong>, no alpha builds planned.</td>
               </tr>
               <tr>
                 <td class="compare-cat">Core &amp; Serialization</td>
@@ -388,7 +388,7 @@
               <tr>
                 <td class="compare-cat">Sky &amp; Water</td>
                 <td>Basic <code>WorldEnvironment</code> sky color and directional light.</td>
-                <td><strong>Procedural Atmospheric Skybox</strong> (<code>skybox.hlsl</code>) + <strong>Gerstner Waves Water</strong> (<code>64&times;64</code>, Fresnel, foam).</td>
+                <td><strong>Procedural Atmospheric Skybox</strong> (<code>skybox.hlsl</code>) + <strong>Gerstner Waves Water</strong> (<code>64&times;64</code>, shoreline foam, SSS), <strong>3D tiered pine meshes</strong> &amp; heightfield terrain physics.</td>
               </tr>
               <tr>
                 <td class="compare-cat">Ray / Path Tracing</td>
@@ -408,7 +408,7 @@
               <tr>
                 <td class="compare-cat">Editor UI &amp; Studios</td>
                 <td>Classic ImGui layout presets &amp; <code>Sub-Engines (7.2.1)</code> panel.</td>
-                <td><strong>Obsidian Blue AAA UI:</strong> FontAwesome 6, 6 workspaces, <strong>Mesh Slicer</strong>, side-docked <strong>Material Node Graph</strong>, <code>Ctrl+P</code>, Zen (<code>F11</code>).</td>
+                <td><strong>Obsidian Blue AAA UI:</strong> FontAwesome 6, startup splash screen, 6 workspaces, <strong>7-language main UI</strong> (EN/RU/DE/ES/FR/JA/ZH), <strong>Mesh Slicer</strong>, side-docked <strong>Material Node Graph</strong>, <code>Ctrl+P</code>, Zen (<code>F11</code>).</td>
               </tr>
               <tr>
                 <td class="compare-cat">World Gen &amp; Live MCP</td>
@@ -418,7 +418,7 @@
               <tr>
                 <td class="compare-cat">Known Limitations</td>
                 <td>Stable feature-complete 7.2 branch, without 8.0 next-gen tooling.</td>
-                <td>Full 8.0 build now includes <strong>3D tiered pine meshes</strong>, <strong>shoreline foam</strong>, <strong>heightfield physics</strong>, and <strong>7-language UI (EN/RU/DE/ES/FR/JA/ZH)</strong>; remaining polish before final release.</td>
+                <td>Minor editor polish bugs remain; secondary sub-menus and studio panels are still English-only; Procedural World Generation needs further variety and biome polish before full release.</td>
               </tr>
             </tbody>
           </table>
@@ -482,20 +482,19 @@
             <span class="section-eyebrow">RLengine 8.0</span>
             <h2>Release Only &mdash; No Alphas Planned</h2>
             <p>
-              RLengine 8.0 is already fairly usable for prototyping, physics, AI flocking, and MCP workflows.
-              Current efforts focus on fixing remaining bugs and upgrading Procedural World Generation
-              ahead of the full 8.0 public release.
+              RLengine 8.0 is ready for prototyping across physics, AI flocking, procedural worlds, and MCP workflows,
+              with final bug fixes and world-gen polish underway ahead of the full 8.0 public release.
             </p>
           </div>
           <div class="roadmap-btns">
             <a href="https://github.com/idkhowtoname23/RLengine-8-status" target="_blank" rel="noopener" class="btn btn-dark">
-              RLengine 8 Status
+              What's Ready
             </a>
             <a href="https://github.com/idkhowtoname23/RLengine-8-Situation" target="_blank" rel="noopener" class="btn btn-outline">
-              8.0 Situation
+              Progress &amp; Screenshots
             </a>
             <a href="https://github.com/idkhowtoname23/When-RLengine-8.0" target="_blank" rel="noopener" class="btn btn-outline">
-              When 8.0
+              Release Timeline
             </a>
           </div>
         </div>
@@ -517,6 +516,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

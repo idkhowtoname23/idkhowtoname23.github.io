@@ -2,7 +2,7 @@ const RELEASES = [
   {
     version: "RLengine 8.0",
     era: "8x",
-    badge: "In Development (Release Only)",
+    badge: "Release Only · Dev",
     badgeClass: "dev",
     desc: "Clean C++23 core, DX12 + DX11 + Vulkan 1.3 RHI, Obsidian Blue AAA editor, BVH Path Tracer, Gerstner Water, 500k GPU Compute Particles, Mesh Slicer, Boids 10k, Rust FFI, and Live MCP.",
     downloadUrl: null,

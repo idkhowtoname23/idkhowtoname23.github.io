@@ -26,7 +26,7 @@
       document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -233,6 +233,13 @@
                   <td><strong><code>509.84 FPS</code></strong> <span class="bench-ms">1.961 ms (2,295 drawn)</span></td>
                   <td>Smoke Bench Median (3 runs, 9 Sub-Engines)</td>
                 </tr>
+                <tr class="bench-row-80">
+                  <td class="compare-cat">RLengine 8.0 <span class="tag latest">All in Frame</span></td>
+                  <td><code>425.26 FPS</code> <span class="bench-ms">2.351 ms (50,000 drawn)</span></td>
+                  <td><code>294.54 FPS</code> <span class="bench-ms">3.395 ms (100,000 drawn)</span></td>
+                  <td><strong><code>44.05 FPS</code></strong> <span class="bench-ms">22.703 ms (1,000,000 drawn)</span></td>
+                  <td><code>--all-in-frame</code> (100% Drawn, Zero Culling)</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -411,7 +418,7 @@
               <tr>
                 <td class="compare-cat">Known Limitations</td>
                 <td>Stable feature-complete 7.2 branch, without 8.0 next-gen tooling.</td>
-                <td>Some editor/render bugs remain; <strong>procedural world generation</strong> needs further polish before final release.</td>
+                <td>Full 8.0 build now includes <strong>3D tiered pine meshes</strong>, <strong>shoreline foam</strong>, <strong>heightfield physics</strong>, and <strong>7-language UI (EN/RU/DE/ES/FR/JA/ZH)</strong>; remaining polish before final release.</td>
               </tr>
             </tbody>
           </table>
@@ -510,6 +517,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

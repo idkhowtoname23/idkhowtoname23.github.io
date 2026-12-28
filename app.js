@@ -609,10 +609,163 @@ function initNewYearCountdown() {
   setInterval(tick, 1000);
 }
 
+function initSnowEffect() {
+  const canvas = document.getElementById("snow-canvas");
+  const toggleBtn = document.getElementById("snow-toggle");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let enabled = localStorage.getItem("rlengine-snow") !== "off" && !prefersReduced;
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let targetWind = 0;
+  let currentWind = 0;
+  let flakes = [];
+  let rafId = 0;
+  let lastTime = performance.now();
+
+  function syncToggle() {
+    document.body.classList.toggle("snow-off", !enabled);
+    if (toggleBtn) {
+      toggleBtn.setAttribute("aria-pressed", enabled ? "true" : "false");
+    }
+  }
+
+  function createFlake(randomY) {
+    const layerRoll = Math.random();
+    const layer = layerRoll < 0.55 ? 0 : (layerRoll < 0.88 ? 1 : 2);
+    const radius = layer === 0 ? (0.9 + Math.random() * 1.1) : (layer === 1 ? (1.8 + Math.random() * 1.6) : (3.2 + Math.random() * 2.6));
+    const speedY = layer === 0 ? (18 + Math.random() * 16) : (layer === 1 ? (36 + Math.random() * 24) : (58 + Math.random() * 34));
+    return {
+      x: Math.random() * width,
+      y: randomY ? Math.random() * height : -12 - Math.random() * 40,
+      r: radius,
+      vy: speedY,
+      drift: (Math.random() - 0.5) * (layer === 2 ? 22 : 12),
+      swayAmp: layer === 0 ? 10 : (layer === 1 ? 18 : 26),
+      swayFreq: 0.45 + Math.random() * 0.75,
+      phase: Math.random() * Math.PI * 2,
+      alpha: layer === 0 ? (0.28 + Math.random() * 0.25) : (layer === 1 ? (0.48 + Math.random() * 0.28) : (0.34 + Math.random() * 0.26)),
+      layer
+    };
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const targetCount = Math.max(55, Math.min(130, Math.round(width * 0.075)));
+    if (flakes.length === 0) {
+      flakes = Array.from({ length: targetCount }, () => createFlake(true));
+    } else if (flakes.length < targetCount) {
+      while (flakes.length < targetCount) flakes.push(createFlake(true));
+    } else if (flakes.length > targetCount) {
+      flakes.length = targetCount;
+    }
+  }
+
+  function drawFrame(now) {
+    rafId = 0;
+    if (!enabled) {
+      ctx.clearRect(0, 0, width, height);
+      return;
+    }
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+    const t = now * 0.001;
+
+    currentWind += (targetWind - currentWind) * Math.min(1, dt * 3.0);
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+
+    ctx.clearRect(0, 0, width, height);
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      const sway = Math.sin(t * f.swayFreq + f.phase) * f.swayAmp;
+      const windFactor = f.layer === 0 ? 0.35 : (f.layer === 1 ? 0.7 : 1.15);
+      f.y += f.vy * dt;
+      f.x += (f.drift + currentWind * windFactor + sway * 0.32) * dt;
+
+      if (f.y > height + 16) {
+        flakes[i] = createFlake(false);
+        continue;
+      }
+      if (f.x < -20) f.x = width + 18;
+      else if (f.x > width + 20) f.x = -18;
+
+      if (f.layer === 2) {
+        const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 1.9);
+        if (isDark) {
+          grad.addColorStop(0, `rgba(235, 244, 255, ${(f.alpha * 0.95).toFixed(3)})`);
+          grad.addColorStop(0.45, `rgba(205, 226, 255, ${(f.alpha * 0.38).toFixed(3)})`);
+          grad.addColorStop(1, "rgba(205, 226, 255, 0)");
+        } else {
+          grad.addColorStop(0, `rgba(120, 158, 208, ${(f.alpha * 0.78).toFixed(3)})`);
+          grad.addColorStop(0.5, `rgba(155, 188, 226, ${(f.alpha * 0.25).toFixed(3)})`);
+          grad.addColorStop(1, "rgba(155, 188, 226, 0)");
+        }
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r * 1.9, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = isDark
+          ? `rgba(232, 242, 255, ${f.alpha.toFixed(3)})`
+          : `rgba(116, 154, 204, ${(f.alpha * 0.65).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    rafId = requestAnimationFrame(drawFrame);
+  }
+
+  function startLoop() {
+    if (!enabled || rafId) return;
+    lastTime = performance.now();
+    rafId = requestAnimationFrame(drawFrame);
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      enabled = !enabled;
+      localStorage.setItem("rlengine-snow", enabled ? "on" : "off");
+      syncToggle();
+      if (enabled) {
+        startLoop();
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+        ctx.clearRect(0, 0, width, height);
+      }
+    });
+  }
+
+  window.addEventListener("mousemove", (e) => {
+    const norm = (e.clientX / Math.max(1, width)) - 0.5;
+    targetWind = norm * 42;
+  }, { passive: true });
+
+  window.addEventListener("resize", resize);
+  resize();
+  syncToggle();
+  startLoop();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
   initMobileMenu();
   initOrganicCanvas();
+  initSnowEffect();
   initShowcaseTilt();
   initBenchmarks();
   initQuickStart();

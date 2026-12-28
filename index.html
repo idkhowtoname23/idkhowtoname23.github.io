@@ -26,10 +26,11 @@
       document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
   <header class="navbar">
     <div class="container nav-inner">
@@ -47,6 +48,10 @@
         <a href="#roadmap">Roadmap</a>
       </nav>
       <div class="nav-actions">
+        <button type="button" id="snow-toggle" class="theme-toggle snow-toggle" aria-label="Toggle snow effect" aria-pressed="true" title="Toggle snow">
+          <span aria-hidden="true">&#10052;</span>
+          <span class="snow-label">Snow</span>
+        </button>
         <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
           <span class="theme-icon" aria-hidden="true">&#9790;</span>
           <span class="theme-label">Dark</span>
@@ -509,6 +514,18 @@
               Release Timeline
             </a>
           </div>
+          <div class="demo-preview">
+            <div class="showcase-frame">
+              <div class="showcase-bar">
+                <div class="showcase-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="showcase-caption">RLengine 8.0 Demo Alpha &mdash; DX12 Editor Preview (NVIDIA RTX 5060)</div>
+                <div class="showcase-pill">100 FPS<span class="pill-detail"> &middot; 1920&times;1009</span></div>
+              </div>
+              <img src="assets/rlengine8_demo_alpha.jpg" alt="RLengine 8.0 Demo Alpha Editor Screenshot" class="showcase-img" loading="lazy">
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -528,6 +545,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>

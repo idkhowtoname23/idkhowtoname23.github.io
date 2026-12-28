@@ -1084,6 +1084,25 @@ h2 {
   gap: 10px;
 }
 
+.ny-countdown {
+  margin-top: 14px;
+}
+
+.ny-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
 .footer {
   padding: 28px 0;
   border-top: 1px solid var(--border);

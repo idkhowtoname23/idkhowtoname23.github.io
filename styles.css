@@ -1084,6 +1084,12 @@ h2 {
   gap: 10px;
 }
 
+.btn.is-locked {
+  opacity: 0.55;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
 .ny-countdown {
   margin-top: 14px;
 }

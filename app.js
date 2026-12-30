@@ -589,12 +589,26 @@ function initThemeToggle() {
 
 function initNewYearCountdown() {
   const el = document.getElementById("ny-timer");
+  const dlBtn = document.getElementById("ny-download-btn");
   if (!el) return;
   const targetMs = Date.parse("2026-12-31T00:00:00-08:00");
+  const downloadUrl = "https://github.com/idkhowtoname23/RLengine-8-Demo-Release/releases/download/v8.0-demo-alpha/RLengine-8.0-Demo-Alpha-Windows-x64.zip";
+  let unlocked = false;
+  function unlockDownload() {
+    if (unlocked || !dlBtn) return;
+    unlocked = true;
+    dlBtn.href = downloadUrl;
+    dlBtn.textContent = "Download Demo Alpha · 12.87 MB";
+    dlBtn.classList.remove("is-locked", "btn-dark");
+    dlBtn.classList.add("btn-accent");
+    dlBtn.removeAttribute("aria-disabled");
+    dlBtn.removeAttribute("tabindex");
+  }
   function tick() {
     const diff = targetMs - Date.now();
     if (diff <= 0) {
-      el.textContent = "Demo Alpha Release Day — Dec 31, 2026 (00:00 PST)";
+      el.textContent = "Demo Alpha Released — Dec 31, 2026 (00:00 PST)";
+      unlockDownload();
       return;
     }
     const totalSec = Math.floor(diff / 1000);

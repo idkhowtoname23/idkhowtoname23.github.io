@@ -1061,6 +1061,11 @@ h2 {
   white-space: nowrap;
 }
 
+.roadmap-top {
+  padding: 40px 0 48px;
+  border-top: none;
+}
+
 .roadmap-card {
   display: flex;
   flex-wrap: wrap;

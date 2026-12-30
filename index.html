@@ -26,7 +26,7 @@
       document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body>
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -40,12 +40,12 @@
         <span class="brand-tag">8.0</span>
       </a>
       <nav class="nav-links">
+        <a href="#roadmap">Roadmap</a>
         <a href="#pillars">Architecture</a>
         <a href="#benchmarks">Performance</a>
         <a href="#comparison">7.2.1 vs 8.0</a>
         <a href="#releases">Releases</a>
         <a href="#quickstart">Quick Start</a>
-        <a href="#roadmap">Roadmap</a>
       </nav>
       <div class="nav-actions">
         <button type="button" id="snow-toggle" class="theme-toggle snow-toggle" aria-label="Toggle snow effect" aria-pressed="true" title="Toggle snow">
@@ -65,17 +65,73 @@
       </div>
     </div>
     <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+      <a href="#roadmap">Roadmap</a>
       <a href="#pillars">Architecture</a>
       <a href="#benchmarks">Performance</a>
       <a href="#comparison">7.2.1 vs 8.0</a>
       <a href="#releases">Releases</a>
       <a href="#quickstart">Quick Start</a>
-      <a href="#roadmap">Roadmap</a>
       <a href="https://github.com/idkhowtoname23/RLengine-7.2.1/releases/download/v7.2.1/RLengine-7.2.1-Windows-x64.zip" class="btn btn-accent btn-sm">Download v7.2.1</a>
     </nav>
   </header>
 
   <main id="top">
+    <section id="roadmap" class="section section-tinted roadmap-top">
+      <div class="container">
+        <div class="roadmap-card reveal">
+          <div class="roadmap-copy">
+            <span class="section-eyebrow">Special New Year Gift &bull; RLengine 8.0</span>
+            <h2>Demo Alpha &mdash; December 31, 2026</h2>
+            <p>
+              As a special New Year gift, a trimmed Demo Alpha of the current RLengine 8.0 build
+              (featuring the Winter Showcase, Procedural World Generator, DX12/DX11/Vulkan 1.3 RHI,
+              and 7-language editor UI) is releasing on December 31, 2026 at 00:00 PST
+              (Los Angeles) / 08:00 UTC. The complete 8.0 release will follow after final bug
+              fixes and world-gen polish.
+            </p>
+            <div class="ny-countdown" id="ny-countdown" aria-live="polite">
+              <span class="ny-pill" id="ny-timer">Loading countdown...</span>
+            </div>
+          </div>
+          <div class="roadmap-btns">
+            <a href="https://github.com/idkhowtoname23/RLengine-8-Demo-Release" target="_blank" rel="noopener" class="btn btn-dark is-locked" id="ny-download-btn" aria-disabled="true" tabindex="-1">
+              Download Unlocks Dec 31 &middot; 00:00 PST
+            </a>
+            <a href="https://github.com/idkhowtoname23/RLengine-8-Demo-Release" target="_blank" rel="noopener" class="btn btn-outline">
+              Release Repo
+            </a>
+            <a href="https://github.com/idkhowtoname23/RLengine-8.0-status-2" target="_blank" rel="noopener" class="btn btn-accent">
+              New Year Announcement
+            </a>
+            <a href="https://github.com/idkhowtoname23/RLengine-8-Demo" target="_blank" rel="noopener" class="btn btn-dark">
+              Demo Scope
+            </a>
+            <a href="https://github.com/idkhowtoname23/RLengine-8-status" target="_blank" rel="noopener" class="btn btn-outline">
+              What's Ready
+            </a>
+            <a href="https://github.com/idkhowtoname23/RLengine-8-Situation" target="_blank" rel="noopener" class="btn btn-outline">
+              Progress &amp; Screenshots
+            </a>
+            <a href="https://github.com/idkhowtoname23/When-RLengine-8.0" target="_blank" rel="noopener" class="btn btn-outline">
+              Release Timeline
+            </a>
+          </div>
+          <div class="demo-preview">
+            <div class="showcase-frame">
+              <div class="showcase-bar">
+                <div class="showcase-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="showcase-caption">RLengine 8.0 Demo Alpha &mdash; DX12 Editor Preview (NVIDIA RTX 5060)</div>
+                <div class="showcase-pill">100 FPS<span class="pill-detail"> &middot; 1920&times;1009</span></div>
+              </div>
+              <img src="assets/rlengine8_demo_alpha.jpg" alt="RLengine 8.0 Demo Alpha Editor Screenshot" class="showcase-img">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="hero">
       <div class="container">
         <div class="hero-top reveal">
@@ -476,62 +532,6 @@
           <div class="quickstart-meta">
             <span>Requirements: Windows 10/11 x64 &bull; CMake 3.24+ &bull; C++23 MSVC &bull; DirectX 12 / 11 GPU</span>
             <span id="repo-live-stats" class="repo-live-stats"></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="roadmap" class="section section-tinted">
-      <div class="container">
-        <div class="roadmap-card reveal">
-          <div class="roadmap-copy">
-            <span class="section-eyebrow">Special New Year Gift &bull; RLengine 8.0</span>
-            <h2>Demo Alpha &mdash; December 31, 2026</h2>
-            <p>
-              As a special New Year gift, a trimmed Demo Alpha of the current RLengine 8.0 build
-              (featuring the Winter Showcase, Procedural World Generator, DX12/DX11/Vulkan 1.3 RHI,
-              and 7-language editor UI) is releasing on December 31, 2026 at 00:00 PST
-              (Los Angeles) / 08:00 UTC. The complete 8.0 release will follow after final bug
-              fixes and world-gen polish.
-            </p>
-            <div class="ny-countdown" id="ny-countdown" aria-live="polite">
-              <span class="ny-pill" id="ny-timer">Loading countdown...</span>
-            </div>
-          </div>
-          <div class="roadmap-btns">
-            <a href="https://github.com/idkhowtoname23/RLengine-8-Demo-Release" target="_blank" rel="noopener" class="btn btn-dark is-locked" id="ny-download-btn" aria-disabled="true" tabindex="-1">
-              Download Unlocks Dec 31 &middot; 00:00 PST
-            </a>
-            <a href="https://github.com/idkhowtoname23/RLengine-8-Demo-Release" target="_blank" rel="noopener" class="btn btn-outline">
-              Release Repo
-            </a>
-            <a href="https://github.com/idkhowtoname23/RLengine-8.0-status-2" target="_blank" rel="noopener" class="btn btn-accent">
-              New Year Announcement
-            </a>
-            <a href="https://github.com/idkhowtoname23/RLengine-8-Demo" target="_blank" rel="noopener" class="btn btn-dark">
-              Demo Scope
-            </a>
-            <a href="https://github.com/idkhowtoname23/RLengine-8-status" target="_blank" rel="noopener" class="btn btn-outline">
-              What's Ready
-            </a>
-            <a href="https://github.com/idkhowtoname23/RLengine-8-Situation" target="_blank" rel="noopener" class="btn btn-outline">
-              Progress &amp; Screenshots
-            </a>
-            <a href="https://github.com/idkhowtoname23/When-RLengine-8.0" target="_blank" rel="noopener" class="btn btn-outline">
-              Release Timeline
-            </a>
-          </div>
-          <div class="demo-preview">
-            <div class="showcase-frame">
-              <div class="showcase-bar">
-                <div class="showcase-dots">
-                  <span></span><span></span><span></span>
-                </div>
-                <div class="showcase-caption">RLengine 8.0 Demo Alpha &mdash; DX12 Editor Preview (NVIDIA RTX 5060)</div>
-                <div class="showcase-pill">100 FPS<span class="pill-detail"> &middot; 1920&times;1009</span></div>
-              </div>
-              <img src="assets/rlengine8_demo_alpha.jpg" alt="RLengine 8.0 Demo Alpha Editor Screenshot" class="showcase-img" loading="lazy">
-            </div>
           </div>
         </div>
       </div>

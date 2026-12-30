@@ -590,11 +590,11 @@ function initThemeToggle() {
 function initNewYearCountdown() {
   const el = document.getElementById("ny-timer");
   if (!el) return;
-  const targetMs = Date.parse("2026-12-31T00:00:00+03:00");
+  const targetMs = Date.parse("2026-12-31T00:00:00-08:00");
   function tick() {
     const diff = targetMs - Date.now();
     if (diff <= 0) {
-      el.textContent = "Demo Alpha Release Day — Dec 31, 2026";
+      el.textContent = "Demo Alpha Release Day — Dec 31, 2026 (00:00 PST)";
       return;
     }
     const totalSec = Math.floor(diff / 1000);
@@ -603,7 +603,7 @@ function initNewYearCountdown() {
     const mins = Math.floor((totalSec % 3600) / 60);
     const secs = totalSec % 60;
     const pad = (n) => String(n).padStart(2, "0");
-    el.textContent = `Drops in ${days}d ${pad(hrs)}h ${pad(mins)}m ${pad(secs)}s`;
+    el.textContent = `Drops in ${days}d ${pad(hrs)}h ${pad(mins)}m ${pad(secs)}s · Dec 31, 00:00 PST`;
   }
   tick();
   setInterval(tick, 1000);

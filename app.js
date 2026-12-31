@@ -598,7 +598,7 @@ function initNewYearCountdown() {
     if (unlocked || !dlBtn) return;
     unlocked = true;
     dlBtn.href = downloadUrl;
-    dlBtn.textContent = "Download Demo Alpha · 12.87 MB";
+    dlBtn.textContent = "Download Demo Alpha · 13.08 MB";
     dlBtn.classList.remove("is-locked", "btn-dark");
     dlBtn.classList.add("btn-accent");
     dlBtn.removeAttribute("aria-disabled");

@@ -666,6 +666,63 @@ h1 {
   color: var(--ink);
 }
 
+.bench-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.bench-mini-card {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.bench-mini-label {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.bench-mini-card p {
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.bench-mini-card strong {
+  color: var(--ink);
+}
+
+.bench-mini-card code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.bench-chart-wrap {
+  margin-top: 22px;
+}
+
+.bench-repo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
 .quickstart-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1206,6 +1263,7 @@ body.snow-off #snow-canvas {
 @media (max-width: 980px) {
   .stats-bento,
   .bento-grid,
+  .bench-mini-grid,
   .releases-grid {
     grid-template-columns: 1fr;
   }

@@ -2,13 +2,13 @@ const RELEASES = [
   {
     version: "RLengine 8.0",
     era: "8x",
-    badge: "Release Only · Dev",
-    badgeClass: "dev",
-    desc: "Clean C++23 core, DX12 + DX11 + Vulkan 1.3 RHI, Obsidian Blue AAA editor, BVH Path Tracer, Gerstner Water, 500k GPU Compute Particles, Mesh Slicer, Boids 10k, Rust FFI, and Live MCP.",
-    downloadUrl: null,
-    downloadLabel: "Release Only",
-    repoUrl: "https://github.com/idkhowtoname23/RLengine-8-status",
-    repoLabel: "8.0 Status"
+    badge: "v8.0.0 Built · Demo Live",
+    badgeClass: "latest",
+    desc: "Full v8.0.0 built & verified (4.32 MB /MT exe, 1.06 MB RLengine Hub, 269.48 MB Setup w/ ~283.64 MB Starter PBR Pack; full GitHub upload soon). Linear HDR DX12 + 2K HDRI Split-Sum IBL, DX11 parity, Vulkan 1.3, Procedural Worlds 2.0 (6 biomes), Convex Hull GJK/EPA, A* NavMesh, .rlpak packer, 223-key 7-lang UI, 8 templates, Rust FFI, and Live MCP.",
+    downloadUrl: "https://github.com/idkhowtoname23/RLengine-8-Demo-Release/releases/download/v8.0-demo-alpha/RLengine-8.0-Demo-Alpha-Windows-x64.zip",
+    downloadLabel: "Demo Alpha · 13.08 MB",
+    repoUrl: "https://github.com/idkhowtoname23/RLengine-8-Demo-Release",
+    repoLabel: "Release Repo"
   },
   {
     version: "RLengine 7.2.1",
@@ -590,42 +590,6 @@ function initThemeToggle() {
   });
 }
 
-function initNewYearCountdown() {
-  const el = document.getElementById("ny-timer");
-  const dlBtn = document.getElementById("ny-download-btn");
-  if (!el) return;
-  const targetMs = Date.parse("2026-12-31T00:00:00-08:00");
-  const downloadUrl = "https://github.com/idkhowtoname23/RLengine-8-Demo-Release/releases/download/v8.0-demo-alpha/RLengine-8.0-Demo-Alpha-Windows-x64.zip";
-  let unlocked = false;
-  function unlockDownload() {
-    if (unlocked || !dlBtn) return;
-    unlocked = true;
-    dlBtn.href = downloadUrl;
-    dlBtn.textContent = "Download Demo Alpha · 13.08 MB";
-    dlBtn.classList.remove("is-locked", "btn-dark");
-    dlBtn.classList.add("btn-accent");
-    dlBtn.removeAttribute("aria-disabled");
-    dlBtn.removeAttribute("tabindex");
-  }
-  function tick() {
-    const diff = targetMs - Date.now();
-    if (diff <= 0) {
-      el.textContent = "Demo Alpha Released — Dec 31, 2026 (00:00 PST)";
-      unlockDownload();
-      return;
-    }
-    const totalSec = Math.floor(diff / 1000);
-    const days = Math.floor(totalSec / 86400);
-    const hrs = Math.floor((totalSec % 86400) / 3600);
-    const mins = Math.floor((totalSec % 3600) / 60);
-    const secs = totalSec % 60;
-    const pad = (n) => String(n).padStart(2, "0");
-    el.textContent = `Drops in ${days}d ${pad(hrs)}h ${pad(mins)}m ${pad(secs)}s · Dec 31, 00:00 PST`;
-  }
-  tick();
-  setInterval(tick, 1000);
-}
-
 function initSnowEffect() {
   const canvas = document.getElementById("snow-canvas");
   const toggleBtn = document.getElementById("snow-toggle");
@@ -790,6 +754,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initFilters();
   initScrollReveal();
   initCounters();
-  initNewYearCountdown();
   fetchGitHubStats();
 });

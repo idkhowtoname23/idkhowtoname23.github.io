@@ -1171,6 +1171,14 @@ h2 {
   white-space: nowrap;
 }
 
+.ny-pill.is-live {
+  background: var(--green-soft);
+  color: var(--green);
+  border-color: var(--border);
+  white-space: normal;
+  line-height: 1.4;
+}
+
 .demo-preview {
   flex: 1 1 100%;
   margin-top: 8px;

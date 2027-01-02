@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RLengine — Modern C++23 3D Engine</title>
-  <meta name="description" content="RLengine brings modern PBR visuals, Unity ergonomics, and Godot-level compactness into one open C++23 3D engine capable of 1,000,000+ GPU-instanced entities.">
+  <meta name="description" content="RLengine 8.0 (v8.0.0) brings linear HDR PBR + Split-Sum IBL, DX12/DX11/Vulkan 1.3, Procedural Worlds 2.0, GJK/EPA physics, A* NavMesh, and 7-language UI into a 4.32 MB C++23 engine.">
   <meta property="og:title" content="RLengine — Modern C++23 3D Engine">
-  <meta property="og:description" content="DirectX 12, DirectX 11, Vulkan 1.3, BVH Path Tracer, Gerstner Water, 500k GPU Compute Particles, 10k AI Boids, Rust FFI, and Live MCP. Download all 19 releases.">
+  <meta property="og:description" content="RLengine 8.0 Demo Alpha (13.08 MB) live &amp; v8.0.0 Full built (4.32 MB /MT exe, Hub launcher, 269.48 MB Setup w/ Starter PBR Pack). DX12/DX11/Vulkan 1.3, 2K HDRI IBL, Procedural Worlds 2.0, 223-key 7-lang UI, .rlpak, Rust FFI, and Live MCP.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://idkhowtoname23.github.io/">
   <meta property="og:image" content="https://idkhowtoname23.github.io/assets/rlengine8_preview.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="RLengine — Modern C++23 3D Engine">
-  <meta name="twitter:description" content="Modern PBR visuals, Unity simplicity, Godot compactness. Download RLengine releases or inspect 8.0 status.">
+  <meta name="twitter:description" content="Modern C++23 3D engine: RLengine 8.0 Demo Alpha is live now and v8.0.0 Full is built &amp; benchmarked (4.32 MB /MT exe, DX12/DX11/Vulkan 1.3, Worlds 2.0, A* NavMesh, .rlpak).">
   <meta name="twitter:image" content="https://idkhowtoname23.github.io/assets/rlengine8_preview.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,7 @@
       document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -80,30 +80,34 @@
       <div class="container">
         <div class="roadmap-card reveal">
           <div class="roadmap-copy">
-            <span class="section-eyebrow">Special New Year Gift &bull; RLengine 8.0</span>
-            <h2>Demo Alpha &mdash; December 31, 2026</h2>
+            <span class="section-eyebrow">RLengine 8.0 &bull; 2027 Release</span>
+            <h2>Demo Alpha Live &mdash; v8.0.0 Full Built</h2>
             <p>
-              As a special New Year gift, a trimmed Demo Alpha of the current RLengine 8.0 build
-              (featuring the Winter Showcase, Procedural World Generator, DX12/DX11/Vulkan 1.3 RHI,
-              and 7-language editor UI) is releasing on December 31, 2026 at 00:00 PST
-              (Los Angeles) / 08:00 UTC. The complete 8.0 release will follow after final bug
-              fixes and world-gen polish.
+              <strong>RLengine 8.0 Demo Alpha</strong> (<code>v8.0-demo-alpha</code>, 13.08 MB) is live and
+              downloadable right now with the Winter Showcase, Procedural World Generator, DX12/DX11/Vulkan 1.3 RHI,
+              and 7-language editor UI. The full <strong>RLengine 8.0 Release (<code>v8.0.0</code>)</strong> is built
+              and verified &mdash; <strong>4.32 MB</strong> standalone <code>/MT</code> exe, <strong>1.06 MB</strong>
+              <code>RLengine Hub</code> launcher, and <strong>269.48 MB</strong> installer with the Starter PBR Pack
+              (full binary release link coming to GitHub when ready).
             </p>
-            <div class="ny-countdown" id="ny-countdown" aria-live="polite">
-              <span class="ny-pill" id="ny-timer">Loading countdown...</span>
+            <div class="ny-countdown" aria-live="polite">
+              <span class="ny-pill is-live">v8.0 Demo Alpha Live &bull; v8.0.0 Full Built &amp; Benchmarked</span>
             </div>
           </div>
           <div class="roadmap-btns">
-            <a href="https://github.com/idkhowtoname23/RLengine-8-Demo-Release" target="_blank" rel="noopener" class="btn btn-dark is-locked" id="ny-download-btn" aria-disabled="true" tabindex="-1">
-              Download Unlocks Dec 31 &middot; 00:00 PST
+            <a href="https://github.com/idkhowtoname23/RLengine-8-Demo-Release/releases/download/v8.0-demo-alpha/RLengine-8.0-Demo-Alpha-Windows-x64.zip" target="_blank" rel="noopener" class="btn btn-accent">
+              Download Demo Alpha &middot; 13.08 MB
             </a>
             <a href="https://github.com/idkhowtoname23/RLengine-8-Demo-Release" target="_blank" rel="noopener" class="btn btn-outline">
               Release Repo
             </a>
-            <a href="https://github.com/idkhowtoname23/RLengine-8.0-status-2" target="_blank" rel="noopener" class="btn btn-accent">
+            <a href="https://github.com/idkhowtoname23/RLengine-8-New-Benchmark" target="_blank" rel="noopener" class="btn btn-dark">
+              8.0 Benchmarks
+            </a>
+            <a href="https://github.com/idkhowtoname23/RLengine-8.0-status-2" target="_blank" rel="noopener" class="btn btn-outline">
               New Year Announcement
             </a>
-            <a href="https://github.com/idkhowtoname23/RLengine-8-Demo" target="_blank" rel="noopener" class="btn btn-dark">
+            <a href="https://github.com/idkhowtoname23/RLengine-8-Demo" target="_blank" rel="noopener" class="btn btn-outline">
               Demo Scope
             </a>
             <a href="https://github.com/idkhowtoname23/RLengine-8-status" target="_blank" rel="noopener" class="btn btn-outline">
@@ -152,8 +156,8 @@
               <span>Browse All Downloads</span>
               <span class="btn-arrow">&rarr;</span>
             </a>
-            <a href="https://github.com/idkhowtoname23/RLengine-8.0-status-2" target="_blank" rel="noopener" class="btn btn-outline">
-              Demo Alpha &middot; Dec 31
+            <a href="https://github.com/idkhowtoname23/RLengine-8-Demo-Release/releases/download/v8.0-demo-alpha/RLengine-8.0-Demo-Alpha-Windows-x64.zip" target="_blank" rel="noopener" class="btn btn-outline">
+              Demo Alpha &middot; 13.08 MB
             </a>
           </div>
         </div>
@@ -388,8 +392,8 @@
               </div>
               <div class="bento-card">
                 <span class="card-num">03</span>
-                <h3>Gerstner Water &amp; Skybox</h3>
-                <p>4-wave Gerstner displacement, micro-ripples, Fresnel reflections, crest foam, and procedural day/night stars.</p>
+                <h3>Gerstner Water &amp; HDRI IBL</h3>
+                <p>2K equirectangular HDRI skybox with Split-Sum IBL, procedural day/night stars, and Gerstner Water with shoreline depth/foam.</p>
               </div>
               <div class="bento-card">
                 <span class="card-num">04</span>
@@ -414,7 +418,7 @@
               <div class="bento-card">
                 <span class="card-num">03</span>
                 <h3>Scene Templates &amp; Mesh Slicer</h3>
-                <p>Start from 5 playable templates or slice any 3D mesh along a plane into two dynamic physics rigid bodies.</p>
+                <p>Start from 8 built-in templates (incl. First Playable 8.0 and PBR &amp; HDRI Showcase 8.0) or slice any 3D mesh along a plane into two dynamic rigid bodies.</p>
               </div>
               <div class="bento-card">
                 <span class="card-num">04</span>
@@ -456,8 +460,8 @@
       <div class="container">
         <div class="section-header reveal">
           <span class="section-eyebrow">Generation Leap</span>
-          <h2>RLengine 7.2.1 vs 8.0 Build</h2>
-          <p>Side-by-side breakdown of the latest public 7.2.1 patch against the current in-development 8.0 build.</p>
+          <h2>RLengine 7.2.1 vs 8.0 Full</h2>
+          <p>Side-by-side breakdown of the public 7.2.1 patch against the built and verified RLengine 8.0 (v8.0.0) full release.</p>
         </div>
 
         <div class="compare-wrap reveal">
@@ -465,40 +469,40 @@
             <thead>
               <tr>
                 <th>Subsystem</th>
-                <th>RLengine 7.2.1 <span class="tag latest">Public Patch</span></th>
-                <th>RLengine 8.0 <span class="tag dev">Current Build</span></th>
+                <th>RLengine 7.2.1 <span class="tag">Public Patch</span></th>
+                <th>RLengine 8.0 <span class="tag latest">v8.0.0 Full</span></th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td class="compare-cat">Release Model</td>
                 <td>Stable public patch (<code>v7.2.1</code>); all automated smoke tests pass.</td>
-                <td>Active development (ready for prototyping); <strong>full release only</strong>, no alpha builds planned.</td>
+                <td><strong><code>v8.0.0</code> Full built &amp; verified</strong> (<code>RLengine8.exe</code> 4.32 MB <code>/MT</code>, <code>RLengine Hub</code> 1.06 MB, <code>269.48 MB</code> Setup w/ Starter Pack; GitHub full binary link coming soon). <strong>Demo Alpha (13.08 MB) live now.</strong></td>
               </tr>
               <tr>
                 <td class="compare-cat">Core &amp; Serialization</td>
                 <td>C++23 Sparse-Set ECS, binary scene v3, <code>ISubEngine</code> with 5 built-in sub-engines.</td>
-                <td>Clean C++23 Sparse-Set ECS, JSON + binary <strong>v5</strong>, <code>.rlprefab</code> system, Undo/Redo (<code>CommandHistory</code>).</td>
+                <td>Static <code>/MT</code> C++23 Sparse-Set ECS, SEH minidumps, disk-first <code>VFS</code> + <strong><code>.rlpak</code> v1</strong> (CRC32, FastLZ, explicit LE), JSON + binary <strong>v5</strong>, <code>.rlprefab</code>, Undo/Redo, <strong>9 built-in sub-engines</strong>, extracted <code>SmokeTests</code>.</td>
               </tr>
               <tr>
                 <td class="compare-cat">Scripting &amp; FFI</td>
                 <td>C++23 + Lua 5.4 (<code>ScriptComponent</code> &amp; <code>RL.SubEngines</code>).</td>
-                <td>C++23 + Lua 5.4 + <strong>Rust SDK (<code>rlengine_rs</code>)</strong> with <code>#[repr(C)]</code> C-ABI, <code>catch_unwind</code>, hot-reloadable <code>cdylib</code>.</td>
+                <td>C++23 + Lua 5.4 (<code>_ENV</code>, <code>EventBus</code>, <code>RL.AI.*</code>, <code>RL.SubEngines</code>) + <strong>Rust SDK (<code>rlengine_rs</code>)</strong> with <code>#[repr(C)]</code> C-ABI, <code>catch_unwind</code>, hot-reloadable <code>cdylib</code>.</td>
               </tr>
               <tr>
                 <td class="compare-cat">Graphics Backends</td>
                 <td><strong>Dual RHI:</strong> DirectX 12 (SM 6.5) + DirectX 11 (SM 5.0).</td>
-                <td><strong>Triple RHI:</strong> DirectX 12 + DirectX 11 + <strong>Vulkan 1.3</strong>.</td>
+                <td><strong>Triple RHI:</strong> <strong>DX12</strong> (SM 6.5) + <strong>DX11</strong> linear GGX PBR &amp; procedural skybox parity (SM 5.0) + <strong>Vulkan 1.3</strong> delay-loaded RHI (<code>--vulkan</code> smoke-tested).</td>
               </tr>
               <tr>
                 <td class="compare-cat">Lighting &amp; Shadows</td>
                 <td>PBR + HDR <code>R16G16B16A16_FLOAT</code>, ACES, 9-tap Bloom, Vignette.</td>
-                <td>PBR + HDR + ACES + <strong>Cascaded Shadow Maps (4 cascades)</strong> + distance LOD proxy switching.</td>
+                <td><strong>Single-pass linear HDR + ACES</strong> (<code>postprocess.hlsl</code>), <strong>2K equirectangular HDRI skybox + Split-Sum IBL</strong> (<code>128&times;128</code> BRDF LUT), <strong>4-cascade CSM</strong> (bit-packed SRV indices, 3&times;3 PCF), God Rays, Bloom, CA.</td>
               </tr>
               <tr>
                 <td class="compare-cat">Sky &amp; Water</td>
                 <td>Basic <code>WorldEnvironment</code> sky color and directional light.</td>
-                <td><strong>Procedural Atmospheric Skybox</strong> (<code>skybox.hlsl</code>) + <strong>Gerstner Waves Water</strong> (<code>64&times;64</code>, shoreline foam, SSS), <strong>3D tiered pine meshes</strong> &amp; heightfield terrain physics.</td>
+                <td><strong>2K HDRI / Procedural Skybox</strong> (<code>skybox.hlsl</code>) + <strong>Gerstner Water</strong> (<code>water.hlsl</code>, shoreline depth/foam), 3D tiered pine meshes &amp; heightfield terrain physics.</td>
               </tr>
               <tr>
                 <td class="compare-cat">Ray / Path Tracing</td>
@@ -508,27 +512,32 @@
               <tr>
                 <td class="compare-cat">Particles &amp; AI</td>
                 <td>Standard scene entities and basic runtime behaviors.</td>
-                <td><strong>500,000 GPU Compute Particles</strong> (<code>ExecuteIndirect</code>) + <strong>10,000 AI Boids</strong> (3D Spatial Hash Grid).</td>
+                <td><strong>500,000 GPU Compute Particles</strong> (<code>ExecuteIndirect</code>), <strong>10,000 AI Boids</strong> (3D Spatial Hash Grid), &amp; <strong>Terrain-Aware A* NavMesh</strong> (<code>NavAgentManager</code>, cliff-safe LOS smoothing).</td>
               </tr>
               <tr>
                 <td class="compare-cat">Physics &amp; Audio</td>
                 <td>RigidBody, Box/Sphere/Capsule colliders, Joints, Ragdoll, Raycast.</td>
-                <td>Everything in 7.2.1 + <strong>3rd-person Player Controller</strong> &amp; <strong>3D Spatial Audio (<code>miniaudio</code>)</strong>.</td>
+                <td>RigidBody, 60 Hz deterministic solver, SAT OBB/Sphere/Capsule, <strong><code>ConvexHullColliderComponent</code> (64-vert GJK/EPA)</strong>, Joints (<code>BreakForce</code>), Ragdoll, <strong>Player Controller</strong>, <strong>3D Spatial Audio (<code>miniaudio</code>)</strong>.</td>
               </tr>
               <tr>
-                <td class="compare-cat">Editor UI &amp; Studios</td>
+                <td class="compare-cat">Editor, Localization &amp; Packaging</td>
                 <td>Classic ImGui layout presets &amp; <code>Sub-Engines (7.2.1)</code> panel.</td>
-                <td><strong>Obsidian Blue AAA UI:</strong> FontAwesome 6, startup splash screen, 6 workspaces, <strong>7-language main UI</strong> (EN/RU/DE/ES/FR/JA/ZH), <strong>Mesh Slicer</strong>, side-docked <strong>Material Node Graph</strong>, <code>Ctrl+P</code>, Zen (<code>F11</code>).</td>
+                <td>Obsidian Blue DCC UI (6 workspaces, Material Node Graph, Mesh Slicer, Zen <code>F11</code>), <strong>223 <code>LocKey</code> entries</strong> across <strong>7 languages</strong> (EN/RU/DE/ES/FR/JA/ZH) with SIL OFL fonts (<code>Inter</code> + <code>JetBrains Mono</code> + FA6), <strong><code>.rlpak</code> archive</strong> + <code>GameExporter</code>, <strong><code>~283.64 MB</code> Starter PBR Pack</strong>, <code>RLengine Hub</code> launcher.</td>
               </tr>
               <tr>
-                <td class="compare-cat">World Gen &amp; Live MCP</td>
+                <td class="compare-cat">Procedural World Gen</td>
                 <td>Not included.</td>
-                <td><strong>FBM World Synthesizer</strong> (4 biomes + 2D noise minimap) + <strong>Live MCP</strong> (<code>127.0.0.1:7842</code>, 17 editor tools).</td>
+                <td><strong>Procedural Worlds 2.0</strong> (6 biomes, heightfield-carved spline rivers &amp; roads, single-draw-call merged foliage <code>600..3500</code> tufts, 2D minimap) + 8 templates incl. <strong><code>First Playable 8.0</code></strong> &amp; <strong><code>PBR &amp; HDRI Showcase 8.0</code></strong>.</td>
+              </tr>
+              <tr>
+                <td class="compare-cat">Live MCP</td>
+                <td>Not included.</td>
+                <td><strong>Live MCP Bridge</strong> (<code>127.0.0.1:7842</code>, <strong>17 editor tools</strong> via <code>tools/rlengine_mcp.py</code>).</td>
               </tr>
               <tr>
                 <td class="compare-cat">Known Limitations</td>
                 <td>Stable feature-complete 7.2 branch, without 8.0 next-gen tooling.</td>
-                <td>Minor editor polish bugs remain; secondary sub-menus and studio panels are still English-only; Procedural World Generation needs further variety and biome polish before full release.</td>
+                <td>Vulkan 1.3 lacks full complex-pass parity (Material Graph, Water, Compute Particles, HDR PostFX); DX11 excludes DX12-only HDRI IBL, God Rays, &amp; GPU particles; Windows x64 only; no skeletal ragdoll auto-rigging, arbitrary concave mesh colliders, or built-in networking; ZH/JA glyphs use optional Noto CJK fonts from the Starter Pack; third-party plugins load without Authenticode signing.</td>
               </tr>
             </tbody>
           </table>
@@ -541,7 +550,7 @@
         <div class="section-header reveal">
           <span class="section-eyebrow">Archive &amp; Downloads</span>
           <h2>Every RLengine Release</h2>
-          <p>Download ready-to-run Windows .ZIP releases (6.0 &ndash; 7.2.1) and classic Lua/source archives (1.0 &ndash; 5.0), or inspect RLengine 8.0 status.</p>
+          <p>Download ready-to-run Windows .ZIP releases (6.0 &ndash; 7.2.1 &amp; 8.0 Demo Alpha) and classic Lua/source archives (1.0 &ndash; 5.0), or check v8.0.0 Full status.</p>
         </div>
 
         <div class="controls-row reveal">
@@ -601,6 +610,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>

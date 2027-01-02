@@ -26,7 +26,7 @@
       document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=19">
 </head>
 <body>
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -219,21 +219,21 @@
           <div class="stat-box reveal">
             <div class="stat-val" data-target="1000000" data-suffix="+">0</div>
             <div class="stat-title">ECS Entities (Frustum Culled)</div>
-            <div class="stat-note">276.74 FPS Full &middot; 41.51 FPS all drawn</div>
+            <div class="stat-note">540.22 FPS Full v2 &middot; 44.38 FPS all drawn</div>
           </div>
           <div class="stat-box reveal" data-delay="70">
-            <div class="stat-val" data-target="412" data-suffix=" FPS">0</div>
-            <div class="stat-title">50,000 Entities (8.0 Full)</div>
-            <div class="stat-note">2.426 ms culled &middot; 268.22 FPS all drawn</div>
+            <div class="stat-val" data-target="877" data-suffix=" FPS">0</div>
+            <div class="stat-title">50,000 Entities (8.0 Full v2)</div>
+            <div class="stat-note">1.140 ms culled &middot; 418.05 FPS all drawn</div>
           </div>
           <div class="stat-box reveal" data-delay="140">
-            <div class="stat-val" data-target="50" data-suffix=" ms">0</div>
-            <div class="stat-title">Worlds 2.0 Max Biome Gen</div>
-            <div class="stat-note">6.0&ndash;49.7 ms across 6 biomes</div>
+            <div class="stat-val" data-target="714" data-suffix=" ms">0</div>
+            <div class="stat-title">Cold Boot (DX11 / Vulkan 1.3)</div>
+            <div class="stat-note">713.9 ms DX11 &middot; 726.3 ms Vulkan 1.3 GGX PBR</div>
           </div>
           <div class="stat-box reveal" data-delay="210">
             <div class="stat-val" data-target="208" data-suffix=" MB">0</div>
-            <div class="stat-title">Idle Editor RAM (4.32 MB Exe)</div>
+            <div class="stat-title">Idle Editor RAM (4.39 MB Exe)</div>
             <div class="stat-note">DX12 + ImGui + 9 Sub-Engines + MCP</div>
           </div>
         </div>
@@ -293,24 +293,24 @@
                   <td>Live + 5 Sub-Engines</td>
                 </tr>
                 <tr>
-                  <td class="compare-cat">RLengine 8.0 <span class="tag dev">Pre-HDR/IBL</span></td>
-                  <td><code>838.18 FPS</code> <span class="bench-ms">1.193 ms (1,314 drawn)</span></td>
-                  <td><code>788.09 FPS</code> <span class="bench-ms">1.269 ms (1,080 drawn)</span></td>
-                  <td><code>509.84 FPS</code> <span class="bench-ms">1.961 ms (2,295 drawn)</span></td>
-                  <td>Smoke Bench Median (9 Sub-Engines)</td>
+                  <td class="compare-cat">RLengine 8.0 <span class="tag dev">Full v1</span></td>
+                  <td><code>412.26 FPS</code> <span class="bench-ms">2.426 ms (1,314 drawn)</span></td>
+                  <td><code>394.97 FPS</code> <span class="bench-ms">2.532 ms (1,080 drawn)</span></td>
+                  <td><code>276.74 FPS</code> <span class="bench-ms">3.613 ms (2,295 drawn)</span></td>
+                  <td>Pre-Opt Linear HDR + Skybox</td>
                 </tr>
                 <tr class="bench-row-80">
-                  <td class="compare-cat">RLengine 8.0 <span class="tag latest">Full Release</span></td>
-                  <td><strong><code>412.26 FPS</code></strong> <span class="bench-ms">2.426 ms (1,314 drawn)</span></td>
-                  <td><strong><code>394.97 FPS</code></strong> <span class="bench-ms">2.532 ms (1,080 drawn)</span></td>
-                  <td><strong><code>276.74 FPS</code></strong> <span class="bench-ms">3.613 ms (2,295 drawn)</span></td>
-                  <td>3-Run Median (Linear HDR + Skybox + IBL-ready)</td>
+                  <td class="compare-cat">RLengine 8.0 <span class="tag latest">Full v2</span></td>
+                  <td><strong><code>877.36 FPS</code></strong> <span class="bench-ms">1.140 ms (1,314 drawn)</span></td>
+                  <td><strong><code>855.89 FPS</code></strong> <span class="bench-ms">1.168 ms (1,080 drawn)</span></td>
+                  <td><strong><code>540.22 FPS</code></strong> <span class="bench-ms">1.851 ms (2,295 drawn)</span></td>
+                  <td>Optimized (VFS/UI Cache, Early-Z Skybox, SSAO/VolFog Ready)</td>
                 </tr>
                 <tr class="bench-row-80">
                   <td class="compare-cat">RLengine 8.0 <span class="tag alpha">All in Frame</span></td>
-                  <td><strong><code>268.22 FPS</code></strong> <span class="bench-ms">3.728 ms (50,000 drawn)</span></td>
-                  <td><strong><code>214.15 FPS</code></strong> <span class="bench-ms">4.670 ms (100,000 drawn)</span></td>
-                  <td><strong><code>41.51 FPS</code></strong> <span class="bench-ms">24.088 ms (1,000,000 drawn)</span></td>
+                  <td><strong><code>418.05 FPS</code></strong> <span class="bench-ms">2.392 ms (50,000 drawn)</span></td>
+                  <td><strong><code>321.27 FPS</code></strong> <span class="bench-ms">3.113 ms (100,000 drawn)</span></td>
+                  <td><strong><code>44.38 FPS</code></strong> <span class="bench-ms">22.535 ms (1,000,000 drawn)</span></td>
                   <td><code>--all-in-frame</code> (100% Drawn, Zero Culling)</td>
                 </tr>
               </tbody>
@@ -320,7 +320,7 @@
           <div class="bench-mini-grid">
             <div class="bench-mini-card">
               <span class="bench-mini-label">Cold Boot (3-Run Median)</span>
-              <p><strong>DX11:</strong> <code>1,010.9 ms</code> &middot; <strong>Vulkan 1.3:</strong> <code>1,011.1 ms</code><br><strong>DX12 (+Full SmokeTests):</strong> <code>2,024.2 ms</code></p>
+              <p><strong>DX11:</strong> <code>713.9 ms</code> &middot; <strong>Vulkan 1.3 PBR:</strong> <code>726.3 ms</code><br><strong>DX12 (+Full SmokeTests):</strong> <code>1,239.7 ms</code></p>
             </div>
             <div class="bench-mini-card">
               <span class="bench-mini-label">Procedural Worlds 2.0 (Seed 8042)</span>
@@ -328,11 +328,11 @@
             </div>
             <div class="bench-mini-card">
               <span class="bench-mini-label">Templates &amp; NavMesh A*</span>
-              <p>PBR &amp; HDRI 8.0: <code>9.0 ms</code> &middot; First Playable: <code>26.6 ms</code><br>Winter: <code>40.9 ms</code> &middot; A* FindPath: <code>1.11 ms</code></p>
+              <p>PBR &amp; HDRI 8.0: <code>9.0 ms</code> &middot; First Playable v2: <code>26.6 ms</code><br>Winter: <code>40.9 ms</code> &middot; A* FindPath: <code>1.11 ms</code></p>
             </div>
             <div class="bench-mini-card">
               <span class="bench-mini-label">Binary Footprint (/MT Standalone)</span>
-              <p>Engine Exe: <code>4.32 MB</code> &middot; Hub Launcher: <code>1.06 MB</code><br>Setup w/ Starter Pack: <code>269.48 MB</code></p>
+              <p>Engine Exe: <code>4.39 MB</code> &middot; Hub Launcher: <code>1.10 MB</code><br>Setup w/ Starter Pack: <code>269.48 MB</code></p>
             </div>
           </div>
 
@@ -345,7 +345,7 @@
                 <div class="showcase-caption">RLengine 8.0 Full Release &mdash; 3-Run Median Benchmark Dashboard</div>
                 <div class="showcase-pill">RTX 5060<span class="pill-detail"> &middot; Ryzen 5 5600X</span></div>
               </div>
-              <img src="assets/rlengine8_benchmarks.png?v=1" alt="RLengine 8.0 Full Release Benchmark Charts" class="showcase-img">
+              <img src="assets/rlengine8_benchmarks.png?v=2" alt="RLengine 8.0 Full v2 Benchmark Charts" class="showcase-img">
             </div>
             <div class="bench-repo-actions">
               <a href="https://github.com/idkhowtoname23/RLengine-8-New-Benchmark" target="_blank" rel="noopener" class="btn btn-accent">
@@ -358,7 +358,7 @@
             </div>
           </div>
 
-          <p class="bench-footnote">Recorded directly from <code>--stress-test N</code> builds on NVIDIA GeForce RTX 5060 (7,895 MB VRAM), AMD Ryzen 5 5600X, 31.9 GB RAM, Windows 11 Pro x64, DirectX 12, 1600&times;900, VSync OFF. Every RLengine 8.0 Full metric is a <strong>3-run median</strong> (culled runs pass <strong>1,314 / 1,080 / 2,295</strong> GPU-instanced entities; zero-culling draws 100%). <code>8.0 Full</code> runs lower raw FPS than <code>8.0 Pre-HDR/IBL</code> because it enables the upgraded single-pass linear HDR pipeline, procedural/HDRI skybox draw, bit-packed CSM shadow indices, and 9 mounted sub-engines &mdash; while still running <strong>~60.8&times; faster at 1M entities</strong> than <code>7.0</code> and <strong>~6.6&times; faster at 1M</strong> than <code>7.2.1</code>. Note: 7.1 measured higher than 7.2 because 7.0&ndash;7.1 used a lighter <em>Live Window</em> harness without 7.2+ PBR subsystems.</p>
+          <p class="bench-footnote">Recorded directly from <code>--stress-test N</code> builds on NVIDIA GeForce RTX 5060 (7,895 MB VRAM), AMD Ryzen 5 5600X, 31.9 GB RAM, Windows 11 Pro x64, DirectX 12, 1600&times;900, VSync OFF. Every RLengine 8.0 Full v2 metric is a <strong>3-run median</strong> (culled runs pass <strong>1,314 / 1,080 / 2,295</strong> GPU-instanced entities; zero-culling draws 100%). Caching <code>VFS::Resolve</code>/<code>ContentBrowserPanel</code>, zero-alloc <code>Localization::TrId</code>, Early-Z skybox ordering, and guarded HDR PostFX taps pushed <code>8.0 Full v2</code> to <strong>+112.8% (50k), +116.7% (100k), and +95.2% (1M)</strong> over v1 &mdash; peaking at <strong>1,122.47 FPS (100k)</strong> and running <strong>~118.7&times; faster at 1M entities</strong> than <code>7.0</code> and <strong>~13.0&times; faster at 1M</strong> than <code>7.2.1</code>.</p>
         </div>
       </div>
     </section>
@@ -610,6 +610,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=18"></script>
+  <script src="app.js?v=19"></script>
 </body>
 </html>

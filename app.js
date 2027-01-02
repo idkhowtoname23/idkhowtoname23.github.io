@@ -4,7 +4,7 @@ const RELEASES = [
     era: "8x",
     badge: "v8.0.0 Built · Demo Live",
     badgeClass: "latest",
-    desc: "Full v8.0.0 built & verified (4.32 MB /MT exe, 1.06 MB RLengine Hub, 269.48 MB Setup w/ ~283.64 MB Starter PBR Pack; full GitHub upload soon). Linear HDR DX12 + 2K HDRI Split-Sum IBL, DX11 parity, Vulkan 1.3, Procedural Worlds 2.0 (6 biomes), Convex Hull GJK/EPA, A* NavMesh, .rlpak packer, 223-key 7-lang UI, 8 templates, Rust FFI, and Live MCP.",
+    desc: "Full v8.0.0 built & verified (4.39 MB /MT exe, 1.10 MB RLengine Hub, 269.48 MB Setup w/ ~283.64 MB Starter PBR Pack; full GitHub upload soon). Linear HDR DX12 + 2K HDRI Split-Sum IBL, DX11 parity, SSAO + Volumetric Fog, Vulkan 1.3 GGX PBR parity, WinHTTP Hub auto-update checker, Procedural Worlds 2.0 (6 biomes), Convex Hull GJK/EPA, A* NavMesh, .rlpak packer, 223-key 7-lang UI, 8 templates, Rust FFI, and Live MCP.",
     downloadUrl: "https://github.com/idkhowtoname23/RLengine-8-Demo-Release/releases/download/v8.0-demo-alpha/RLengine-8.0-Demo-Alpha-Windows-x64.zip",
     downloadLabel: "Demo Alpha · 13.08 MB",
     repoUrl: "https://github.com/idkhowtoname23/RLengine-8-Demo-Release",
@@ -216,24 +216,24 @@ const BENCHMARK_DATA = {
     { ver: "RLengine 7.1", method: "Live Window", fps: 782.53, ms: "1.283 ms", cls: "" },
     { ver: "RLengine 7.2", method: "Smoke Bench", fps: 506.86, ms: "1.973 ms", cls: "" },
     { ver: "RLengine 7.2.1", method: "Live + 5 Sub-Engines", fps: 707.33, ms: "1.415 ms", cls: "current" },
-    { ver: "RLengine 8.0 Pre-HDR/IBL", method: "Median · 1,314 drawn (9 Sub-Engines)", fps: 838.18, ms: "1.193 ms", cls: "nextgen" },
-    { ver: "RLengine 8.0 Full", method: "3-Run Median · Linear HDR + Skybox", fps: 412.26, ms: "2.426 ms", cls: "top" }
+    { ver: "RLengine 8.0 Full v1", method: "Pre-Opt Linear HDR + Skybox", fps: 412.26, ms: "2.426 ms", cls: "nextgen" },
+    { ver: "RLengine 8.0 Full v2", method: "3-Run Median · Optimized HDR + Early-Z", fps: 877.36, ms: "1.140 ms", cls: "top" }
   ],
   "100k": [
     { ver: "RLengine 7.0", method: "Live Window", fps: 40.79, ms: "24.566 ms", cls: "" },
     { ver: "RLengine 7.1", method: "Live Window", fps: 475.27, ms: "2.107 ms", cls: "" },
     { ver: "RLengine 7.2", method: "Smoke Bench", fps: 325.46, ms: "3.073 ms", cls: "" },
     { ver: "RLengine 7.2.1", method: "Live + 5 Sub-Engines", fps: 416.64, ms: "2.406 ms", cls: "current" },
-    { ver: "RLengine 8.0 Pre-HDR/IBL", method: "Median · 1,080 drawn (9 Sub-Engines)", fps: 788.09, ms: "1.269 ms", cls: "nextgen" },
-    { ver: "RLengine 8.0 Full", method: "3-Run Median · Linear HDR + Skybox", fps: 394.97, ms: "2.532 ms", cls: "top" }
+    { ver: "RLengine 8.0 Full v1", method: "Pre-Opt Linear HDR + Skybox", fps: 394.97, ms: "2.532 ms", cls: "nextgen" },
+    { ver: "RLengine 8.0 Full v2", method: "3-Run Median · Optimized HDR + Early-Z", fps: 855.89, ms: "1.168 ms", cls: "top" }
   ],
   "1m": [
     { ver: "RLengine 7.0", method: "Live Window", fps: 4.55, ms: "221.278 ms", cls: "" },
     { ver: "RLengine 7.1", method: "Live Window", fps: 55.92, ms: "18.007 ms", cls: "" },
     { ver: "RLengine 7.2", method: "Smoke Bench", fps: 46.80, ms: "21.367 ms", cls: "" },
     { ver: "RLengine 7.2.1", method: "Live + 5 Sub-Engines", fps: 41.70, ms: "24.212 ms", cls: "current" },
-    { ver: "RLengine 8.0 Pre-HDR/IBL", method: "Median · 2,295 drawn (9 Sub-Engines)", fps: 509.84, ms: "1.961 ms", cls: "nextgen" },
-    { ver: "RLengine 8.0 Full", method: "3-Run Median · Linear HDR + Skybox", fps: 276.74, ms: "3.613 ms", cls: "top" }
+    { ver: "RLengine 8.0 Full v1", method: "Pre-Opt Linear HDR + Skybox", fps: 276.74, ms: "3.613 ms", cls: "nextgen" },
+    { ver: "RLengine 8.0 Full v2", method: "3-Run Median · Optimized HDR + Early-Z", fps: 540.22, ms: "1.851 ms", cls: "top" }
   ]
 };
 
